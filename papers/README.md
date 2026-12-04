@@ -1,0 +1,12 @@
+# Attached papers
+
+`bank-of-values.pdf` is synced from the dedicated LaTeX project at
+`/hdd/mh3897/icml27`. Edit that project's `manuscript.md`, then run:
+
+```bash
+uv run /hdd/mh3897/icml27/build.py
+```
+
+The command compiles `/hdd/mh3897/icml27/paper.pdf` and copies it here,
+along with the matching generated `blog/bank-of-values.html` in this checkout.
+Publish the PDF and HTML together through the existing GitHub Pages workflow.

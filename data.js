@@ -107,6 +107,12 @@ const PAPERS = [
 // Blog posts. Order = display order (newest first).
 const POSTS = [
   {
+    title: "Bank of Values: Simplifying Attention",
+    date: "2026-12-03",
+    slug: "blog/bank-of-values.html",
+    blurb: "Working draft: a paper outline with a matching PDF. Content to follow.",
+  },
+  {
     title: "Reducing expressiveness of formalized attention ops",
     date: "2026-11-11",
     slug: "blog/formalizing-value-matrix-value-vector-computation-in-attention.html",
