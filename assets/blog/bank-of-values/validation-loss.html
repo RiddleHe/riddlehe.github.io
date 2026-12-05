@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validation loss curves · Bank of Values</title><style>
+.bov-panel{box-sizing:border-box;width:100%;max-width:100%;margin:0 0 24px;padding:0;background:#fff;color:#18243f;font:12px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;position:relative}
+.bov-panel *{box-sizing:border-box}
+.bov-panel button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.bov-panel button:focus-visible,.bov-panel svg:focus-visible,.bov-panel [tabindex]:focus-visible{outline:2px solid #2b569e;outline-offset:2px}
+.bov-panel .bp-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+.bov-panel .bp-chart{min-width:0}
+.bov-panel .bp-chart-title{font-size:12px;font-weight:600;text-align:center;margin:6px 0}
+.bov-panel svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.bov-panel svg text{font-family:ui-sans-serif,system-ui,sans-serif;fill:#526174}
+.bov-panel .bp-cell[data-source]{cursor:crosshair}
+.bov-panel .bp-cell.is-active{stroke:#18243f;stroke-width:1.4}
+.bov-panel .bp-legend{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;color:#526174;padding:4px 0 12px}
+.bov-panel .bp-ramp{width:110px;height:7px;background:linear-gradient(90deg,#f0f4f4,#245f66)}
+.bov-panel .bp-tooltip{position:fixed;z-index:30;pointer-events:none;background:#fff;color:#18243f;box-shadow:0 3px 14px #18243f20;border:1px solid #cdd5dd;border-radius:4px;padding:8px 10px;font-size:11px;line-height:1.6;white-space:pre-line;max-width:calc(100vw - 16px);font-variant-numeric:tabular-nums}
+.bov-panel .bp-table-scroll{overflow-x:auto}
+.bov-panel table{border-collapse:collapse;width:100%;min-width:580px;text-align:left;color:#18243f;font-variant-numeric:tabular-nums}
+.bov-panel th{font-size:11px;font-weight:600;border-top:2px solid #263347;border-bottom:1px solid #8692a2;padding:10px 8px;vertical-align:bottom}
+.bov-panel th button{text-align:inherit;width:100%;line-height:1.5}
+.bov-panel .bp-sort{margin-left:3px;color:#8b96a6;font-size:10px}
+.bov-panel th[aria-sort=ascending] .bp-sort,.bov-panel th[aria-sort=descending] .bp-sort{color:#2b569e}
+.bov-panel td{padding:12px 8px;border-bottom:1px solid #e1e5ea;font-size:12px}
+.bov-panel td:nth-child(3),.bov-panel td:nth-child(5),.bov-panel td:nth-child(6),.bov-panel th:nth-child(3),.bov-panel th:nth-child(5),.bov-panel th:nth-child(6){text-align:right}
+.bov-panel td:nth-child(5),.bov-panel td:nth-child(6){white-space:nowrap}
+.bov-panel tr:last-child td{border-bottom:2px solid #263347}
+.bov-panel tbody tr:hover{background:#f5f7fa}
+.bov-panel .bp-delta{display:inline-block;padding:3px 6px;min-width:63px}
+.bov-panel .bp-lower{background:#d9eddf;color:#235439}
+.bov-panel .bp-higher{background:#f8e5d5;color:#713f25}
+.bov-panel .bp-neutral{color:#657288}
+.bov-panel .bp-best{color:#235439;font-weight:600}
+.bov-panel .bp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){.bov-panel .bp-charts{grid-template-columns:1fr;gap:14px}.bov-panel .bp-chart-title{font-size:13px}}
+
+.bov-panel .bp-caption{margin-top:10px;font-size:12px;line-height:1.6;color:#526174;text-align:left}
+.bov-panel .bp-caption strong{font-weight:600;color:#18243f}
+
+.bov-panel .bp-loss-chart{width:100%}
+.bov-panel .bp-loss-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px}
+.bov-panel .bp-loss-legend button{display:flex;align-items:center;gap:7px;text-align:left;font-size:11px;line-height:1.5}
+.bov-panel .bp-loss-swatch{display:inline-block;flex:0 0 18px;height:3px;border-radius:2px}
+
+</style><style>body{margin:0;padding:clamp(12px,3vw,32px);background:#fff}main{max-width:720px;margin:auto}</style></head><body><main><section id="bov-loss" class="bov-panel" aria-label="Validation loss curves">
+<div class="bp-loss-chart"></div>
+<div class="bp-loss-legend"><button type="button" data-series="1" aria-label="Inspect final loss for Baseline"><span class="bp-loss-swatch" style="background:#526174" aria-hidden="true"></span>(1) Baseline</button><button type="button" data-series="2" aria-label="Inspect final loss for Six sliding window layers"><span class="bp-loss-swatch" style="background:#c46b16" aria-hidden="true"></span>(2) Six sliding window layers</button><button type="button" data-series="3" aria-label="Inspect final loss for Six full-attention layers"><span class="bp-loss-swatch" style="background:#21805d" aria-hidden="true"></span>(3) Six full-attention layers</button><button type="button" data-series="4" aria-label="Inspect final loss for Five full-attention layers"><span class="bp-loss-swatch" style="background:#386bcc" aria-hidden="true"></span>(4) Five full-attention layers</button><button type="button" data-series="5" aria-label="Inspect final loss for Six full-attention layers · current input"><span class="bp-loss-swatch" style="background:#a34998" aria-hidden="true"></span>(5) Six full-attention layers · current input</button></div>
+<noscript><img src="validation-loss.svg" style="width:100%;height:auto" alt="Validation loss curves for all five models over the final 20 percent of training"></noscript>
+<div class="bp-tooltip" role="tooltip" hidden></div>
+<div class="bp-sr-only" data-status role="status" aria-live="polite"></div>
+<div class="bp-caption" id="fig:validation-loss"><strong>Figure 1.</strong> Validation loss over the final 20% of training, with progress measured as the evaluation step divided by each model’s final step.</div>
+<script type="application/json" data-loss>{"metric":"Validation bits per byte","window":[80,100],"progress":"100 * evaluation step / planned final step","smoothing":"none","interpolation":"straight lines between recorded evaluations only","series":[{"id":1,"name":"Baseline","color":"#526174","run_id":"bov_d24_f3p91e19_gpt_base_no_embed_norm_nosmear_s42_20261030T190903Z","final_step":7809,"points":[{"step":6250,"progress":80.03585606351646,"loss":0.742006},{"step":6300,"progress":80.67614291202459,"loss":0.741207},{"step":6350,"progress":81.31642976053271,"loss":0.740502},{"step":6400,"progress":81.95671660904085,"loss":0.739744},{"step":6450,"progress":82.59700345754898,"loss":0.739035},{"step":6500,"progress":83.23729030605712,"loss":0.738345},{"step":6550,"progress":83.87757715456524,"loss":0.737671},{"step":6600,"progress":84.51786400307337,"loss":0.737003},{"step":6650,"progress":85.15815085158151,"loss":0.736399},{"step":6700,"progress":85.79843770008964,"loss":0.735675},{"step":6750,"progress":86.43872454859778,"loss":0.735022},{"step":6800,"progress":87.0790113971059,"loss":0.734423},{"step":6850,"progress":87.71929824561404,"loss":0.733784},{"step":6900,"progress":88.35958509412217,"loss":0.733182},{"step":6950,"progress":88.99987194263029,"loss":0.73256},{"step":7000,"progress":89.64015879113843,"loss":0.731925},{"step":7050,"progress":90.28044563964656,"loss":0.731379},{"step":7100,"progress":90.9207324881547,"loss":0.730799},{"step":7150,"progress":91.56101933666282,"loss":0.73026},{"step":7200,"progress":92.20130618517096,"loss":0.729736},{"step":7250,"progress":92.84159303367909,"loss":0.729186},{"step":7300,"progress":93.48187988218722,"loss":0.72867},{"step":7350,"progress":94.12216673069535,"loss":0.728189},{"step":7400,"progress":94.76245357920348,"loss":0.727653},{"step":7450,"progress":95.40274042771162,"loss":0.727198},{"step":7500,"progress":96.04302727621975,"loss":0.726762},{"step":7550,"progress":96.68331412472787,"loss":0.726312},{"step":7600,"progress":97.32360097323601,"loss":0.725899},{"step":7650,"progress":97.96388782174414,"loss":0.725514},{"step":7700,"progress":98.60417467025228,"loss":0.725128},{"step":7750,"progress":99.2444615187604,"loss":0.724775},{"step":7800,"progress":99.88474836726854,"loss":0.724435},{"step":7809,"progress":100.0,"loss":0.724376}]},{"id":2,"name":"Six sliding window layers","color":"#c46b16","run_id":"bov_d24_f3p91e19_single_qk_norm_input_s_only_6_nosmear_s42_20261124T182828Z","final_step":8270,"points":[{"step":6650,"progress":80.41112454655381,"loss":0.743197},{"step":6700,"progress":81.01571946795647,"loss":0.742501},{"step":6750,"progress":81.62031438935912,"loss":0.741801},{"step":6800,"progress":82.22490931076179,"loss":0.741186},{"step":6850,"progress":82.82950423216445,"loss":0.740571},{"step":6900,"progress":83.4340991535671,"loss":0.739907},{"step":6950,"progress":84.03869407496977,"loss":0.739284},{"step":7000,"progress":84.64328899637243,"loss":0.738647},{"step":7050,"progress":85.24788391777508,"loss":0.738037},{"step":7100,"progress":85.85247883917775,"loss":0.737453},{"step":7150,"progress":86.45707376058041,"loss":0.73687},{"step":7200,"progress":87.06166868198306,"loss":0.736266},{"step":7250,"progress":87.66626360338573,"loss":0.735671},{"step":7300,"progress":88.2708585247884,"loss":0.735179},{"step":7350,"progress":88.87545344619105,"loss":0.734545},{"step":7400,"progress":89.48004836759371,"loss":0.73399},{"step":7450,"progress":90.08464328899638,"loss":0.733445},{"step":7500,"progress":90.68923821039903,"loss":0.732949},{"step":7550,"progress":91.29383313180169,"loss":0.732416},{"step":7600,"progress":91.89842805320436,"loss":0.731908},{"step":7650,"progress":92.503022974607,"loss":0.731405},{"step":7700,"progress":93.10761789600967,"loss":0.730928},{"step":7750,"progress":93.71221281741234,"loss":0.730467},{"step":7800,"progress":94.316807738815,"loss":0.72998},{"step":7850,"progress":94.92140266021765,"loss":0.729556},{"step":7900,"progress":95.52599758162032,"loss":0.729082},{"step":7950,"progress":96.13059250302298,"loss":0.728662},{"step":8000,"progress":96.73518742442563,"loss":0.728295},{"step":8050,"progress":97.3397823458283,"loss":0.727898},{"step":8100,"progress":97.94437726723096,"loss":0.727517},{"step":8150,"progress":98.54897218863361,"loss":0.72717},{"step":8200,"progress":99.15356711003628,"loss":0.726817},{"step":8250,"progress":99.75816203143894,"loss":0.726525},{"step":8270,"progress":100.0,"loss":0.726413}]},{"id":3,"name":"Six full-attention layers","color":"#21805d","run_id":"bov_d24_f3p91e19_single_qk_norm_input_l_only_6_nosmear_s42_20261129T213445Z","final_step":8416,"points":[{"step":6750,"progress":80.20437262357414,"loss":0.741},{"step":6800,"progress":80.79847908745248,"loss":0.740295},{"step":6850,"progress":81.3925855513308,"loss":0.739679},{"step":6900,"progress":81.98669201520913,"loss":0.739002},{"step":6950,"progress":82.58079847908745,"loss":0.738375},{"step":7000,"progress":83.17490494296578,"loss":0.737755},{"step":7050,"progress":83.7690114068441,"loss":0.737132},{"step":7100,"progress":84.36311787072243,"loss":0.736533},{"step":7150,"progress":84.95722433460077,"loss":0.73594},{"step":7200,"progress":85.55133079847909,"loss":0.735318},{"step":7250,"progress":86.14543726235742,"loss":0.734756},{"step":7300,"progress":86.73954372623574,"loss":0.734149},{"step":7350,"progress":87.33365019011407,"loss":0.733575},{"step":7400,"progress":87.92775665399239,"loss":0.732962},{"step":7450,"progress":88.52186311787072,"loss":0.732428},{"step":7500,"progress":89.11596958174906,"loss":0.731899},{"step":7550,"progress":89.71007604562737,"loss":0.731352},{"step":7600,"progress":90.30418250950571,"loss":0.730866},{"step":7650,"progress":90.89828897338403,"loss":0.730331},{"step":7700,"progress":91.49239543726236,"loss":0.729821},{"step":7750,"progress":92.08650190114068,"loss":0.729332},{"step":7800,"progress":92.68060836501901,"loss":0.728828},{"step":7850,"progress":93.27471482889734,"loss":0.728356},{"step":7900,"progress":93.86882129277566,"loss":0.727882},{"step":7950,"progress":94.462927756654,"loss":0.727427},{"step":8000,"progress":95.05703422053232,"loss":0.727005},{"step":8050,"progress":95.65114068441065,"loss":0.726581},{"step":8100,"progress":96.24524714828897,"loss":0.726155},{"step":8150,"progress":96.8393536121673,"loss":0.725781},{"step":8200,"progress":97.43346007604563,"loss":0.725376},{"step":8250,"progress":98.02756653992395,"loss":0.725048},{"step":8300,"progress":98.62167300380229,"loss":0.724693},{"step":8350,"progress":99.2157794676806,"loss":0.724371},{"step":8400,"progress":99.80988593155894,"loss":0.724068},{"step":8416,"progress":100.0,"loss":0.723988}]},{"id":4,"name":"Five full-attention layers","color":"#386bcc","run_id":"bov_d24_f3p91e19_single_qk_norm_input_l_only_5_nosmear_s42_20261128T195122Z","final_step":8308,"points":[{"step":6650,"progress":80.0433317284545,"loss":0.741618},{"step":6700,"progress":80.64516129032258,"loss":0.74092},{"step":6750,"progress":81.24699085219066,"loss":0.740259},{"step":6800,"progress":81.84882041405874,"loss":0.739651},{"step":6850,"progress":82.45064997592682,"loss":0.739034},{"step":6900,"progress":83.0524795377949,"loss":0.738372},{"step":6950,"progress":83.65430909966298,"loss":0.737745},{"step":7000,"progress":84.25613866153105,"loss":0.737068},{"step":7050,"progress":84.85796822339913,"loss":0.736456},{"step":7100,"progress":85.45979778526721,"loss":0.735898},{"step":7150,"progress":86.06162734713529,"loss":0.735321},{"step":7200,"progress":86.66345690900337,"loss":0.734703},{"step":7250,"progress":87.26528647087144,"loss":0.734156},{"step":7300,"progress":87.86711603273953,"loss":0.733577},{"step":7350,"progress":88.4689455946076,"loss":0.733004},{"step":7400,"progress":89.07077515647569,"loss":0.732416},{"step":7450,"progress":89.67260471834376,"loss":0.731892},{"step":7500,"progress":90.27443428021185,"loss":0.731383},{"step":7550,"progress":90.87626384207992,"loss":0.730859},{"step":7600,"progress":91.47809340394801,"loss":0.730355},{"step":7650,"progress":92.07992296581608,"loss":0.729856},{"step":7700,"progress":92.68175252768415,"loss":0.729377},{"step":7750,"progress":93.28358208955224,"loss":0.728901},{"step":7800,"progress":93.88541165142031,"loss":0.728403},{"step":7850,"progress":94.4872412132884,"loss":0.727984},{"step":7900,"progress":95.08907077515647,"loss":0.727521},{"step":7950,"progress":95.69090033702456,"loss":0.727101},{"step":8000,"progress":96.29272989889263,"loss":0.72669},{"step":8050,"progress":96.89455946076072,"loss":0.726305},{"step":8100,"progress":97.49638902262879,"loss":0.725904},{"step":8150,"progress":98.09821858449688,"loss":0.725558},{"step":8200,"progress":98.70004814636495,"loss":0.725198},{"step":8250,"progress":99.30187770823302,"loss":0.724899},{"step":8300,"progress":99.90370727010111,"loss":0.72459},{"step":8308,"progress":100.0,"loss":0.724561}]},{"id":5,"name":"Six full-attention layers \u00b7 current input","color":"#a34998","run_id":"bov_d24_f3p91e19_single_qk_current_l_only_6_nosmear_s42_20261202T185134Z","final_step":8416,"points":[{"step":6750,"progress":80.20437262357414,"loss":0.742513},{"step":6800,"progress":80.79847908745248,"loss":0.741835},{"step":6850,"progress":81.3925855513308,"loss":0.741188},{"step":6900,"progress":81.98669201520913,"loss":0.740488},{"step":6950,"progress":82.58079847908745,"loss":0.739832},{"step":7000,"progress":83.17490494296578,"loss":0.739184},{"step":7050,"progress":83.7690114068441,"loss":0.738535},{"step":7100,"progress":84.36311787072243,"loss":0.737881},{"step":7150,"progress":84.95722433460077,"loss":0.737327},{"step":7200,"progress":85.55133079847909,"loss":0.736724},{"step":7250,"progress":86.14543726235742,"loss":0.736148},{"step":7300,"progress":86.73954372623574,"loss":0.735525},{"step":7350,"progress":87.33365019011407,"loss":0.734942},{"step":7400,"progress":87.92775665399239,"loss":0.734296},{"step":7450,"progress":88.52186311787072,"loss":0.733777},{"step":7500,"progress":89.11596958174906,"loss":0.733212},{"step":7550,"progress":89.71007604562737,"loss":0.732663},{"step":7600,"progress":90.30418250950571,"loss":0.732169},{"step":7650,"progress":90.89828897338403,"loss":0.73161},{"step":7700,"progress":91.49239543726236,"loss":0.731104},{"step":7750,"progress":92.08650190114068,"loss":0.730604},{"step":7800,"progress":92.68060836501901,"loss":0.730055},{"step":7850,"progress":93.27471482889734,"loss":0.729597},{"step":7900,"progress":93.86882129277566,"loss":0.729112},{"step":7950,"progress":94.462927756654,"loss":0.728624},{"step":8000,"progress":95.05703422053232,"loss":0.728204},{"step":8050,"progress":95.65114068441065,"loss":0.727755},{"step":8100,"progress":96.24524714828897,"loss":0.727329},{"step":8150,"progress":96.8393536121673,"loss":0.726932},{"step":8200,"progress":97.43346007604563,"loss":0.72652},{"step":8250,"progress":98.02756653992395,"loss":0.726171},{"step":8300,"progress":98.62167300380229,"loss":0.725809},{"step":8350,"progress":99.2157794676806,"loss":0.725467},{"step":8400,"progress":99.80988593155894,"loss":0.725164},{"step":8416,"progress":100.0,"loss":0.725075}]}]}</script>
+<script>(()=>{
+'use strict';
+const root=document.getElementById('bov-loss');
+const data=JSON.parse(root.querySelector('[data-loss]').textContent);
+const host=root.querySelector('.bp-loss-chart'),tip=root.querySelector('.bp-tooltip'),status=root.querySelector('[data-status]');
+const ns='http://www.w3.org/2000/svg';
+let activeSeries=null,selected=null,pinned=false,svg,marker,crosshair,points=[];
+function node(tag,attrs={},text){
+ const n=document.createElementNS(ns,tag);
+ Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
+ if(text!==undefined)n.textContent=text;
+ return n;
+}
+function hide(){tip.hidden=true;selected=null;if(marker)marker.setAttribute('visibility','hidden');if(crosshair)crosshair.setAttribute('visibility','hidden');}
+function highlight(id){
+ activeSeries=id;
+ root.querySelectorAll('[data-curve]').forEach(g=>g.setAttribute('opacity',id===null||Number(g.dataset.curve)===id?'1':'.16'));
+}
+function show(p){
+ selected=p;
+ const text='('+p.series.id+') '+p.series.name+'\nTraining progress '+p.progress.toFixed(2)+'% · Step '+p.step.toLocaleString('en-US')+'\nValidation loss '+p.loss.toFixed(4)+' bits per byte';
+ tip.textContent=text;status.textContent=text;tip.hidden=false;
+ marker.setAttribute('cx',p.x);marker.setAttribute('cy',p.y);marker.setAttribute('stroke',p.series.color);marker.setAttribute('visibility','visible');
+ crosshair.setAttribute('x1',p.x);crosshair.setAttribute('x2',p.x);crosshair.setAttribute('visibility','visible');
+ const box=svg.getBoundingClientRect();
+ tip.style.left=Math.max(8,Math.min(box.x+p.x+12,innerWidth-tip.offsetWidth-8))+'px';
+ tip.style.top=Math.max(8,Math.min(box.y+p.y-tip.offsetHeight-10,innerHeight-tip.offsetHeight-8))+'px';
+}
+function render(){
+ hide();pinned=false;host.replaceChildren();points=[];
+ const width=Math.max(280,host.clientWidth),height=320,left=67,right=17,top=20,bottom=48;
+ const losses=data.series.flatMap(s=>s.points.map(p=>p.loss));
+ const min=Math.floor((Math.min(...losses)-.0005)*1000)/1000,max=Math.ceil((Math.max(...losses)+.0005)*1000)/1000;
+ const x=v=>left+(v-80)/20*(width-left-right),y=v=>height-bottom-(v-min)/(max-min)*(height-top-bottom);
+ svg=node('svg',{viewBox:'0 0 '+width+' '+height,tabindex:0,role:'group','aria-label':'Validation loss over the last 20 percent of training. Arrow left and right inspect evaluations. Arrow up and down change model. Escape dismisses.'});
+ svg.append(node('title',{},'Validation loss · final 20% of training'));
+ for(let i=0;i<=4;i++){
+  const value=min+(max-min)*i/4,yy=y(value);
+  svg.append(node('line',{x1:left,x2:width-right,y1:yy,y2:yy,stroke:'#e4e8ed'}));
+  svg.append(node('text',{x:left-9,y:yy+4,'text-anchor':'end','font-size':11},value.toFixed(4)));
+ }
+ [80,85,90,95,100].forEach(v=>svg.append(node('text',{x:x(v),y:height-bottom+20,'text-anchor':'middle','font-size':11},v+'%')));
+ svg.append(node('text',{x:(left+width-right)/2,y:height-4,'text-anchor':'middle','font-size':12},'Training progress'));
+ svg.append(node('text',{transform:'translate(13 '+((top+height-bottom)/2)+') rotate(-90)','text-anchor':'middle','font-size':12},'Validation loss (bits per byte)'));
+ for(const series of data.series){
+  const group=node('g',{'data-curve':series.id});
+  const entries=series.points.map((p,index)=>({...p,index,series,x:x(p.progress),y:y(p.loss)}));
+  points.push(...entries);
+  group.append(node('path',{d:entries.map((p,i)=>(i?'L':'M')+p.x+','+p.y).join(' '),fill:'none',stroke:series.color,'stroke-width':2,'stroke-linejoin':'round'}));
+  entries.forEach(p=>group.append(node('circle',{cx:p.x,cy:p.y,r:2,fill:series.color,'data-point':series.id+':'+p.step})));
+  svg.append(group);
+ }
+ crosshair=node('line',{y1:top,y2:height-bottom,stroke:'#8692a2','stroke-dasharray':'3 4',visibility:'hidden','pointer-events':'none'});
+ marker=node('circle',{r:5,fill:'#fff','stroke-width':2,visibility:'hidden','pointer-events':'none'});
+ svg.append(crosshair,marker);host.append(svg);highlight(activeSeries);
+ function nearest(event){
+  const box=svg.getBoundingClientRect(),px=(event.clientX-box.x)*width/box.width,py=(event.clientY-box.y)*height/box.height;
+  return points.filter(p=>activeSeries===null||p.series.id===activeSeries).reduce((best,p)=>!best||(p.x-px)**2+(p.y-py)**2<(best.x-px)**2+(best.y-py)**2?p:best,null);
+ }
+ svg.addEventListener('pointermove',event=>{if(!pinned)show(nearest(event));});
+ svg.addEventListener('pointerleave',()=>{if(!pinned)hide();});
+ svg.addEventListener('click',event=>{svg.focus({preventScroll:true});pinned=true;show(nearest(event));});
+ svg.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){pinned=false;hide();return;}
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  let id=selected?selected.series.id:1,index=selected?selected.index:data.series[0].points.length-1;
+  if(event.key==='ArrowUp'||event.key==='ArrowDown'){
+   id=Math.max(1,Math.min(5,id+(event.key==='ArrowUp'?-1:1)));
+   const target=selected?selected.progress:100;
+   index=data.series[id-1].points.reduce((best,p,i,ps)=>Math.abs(p.progress-target)<Math.abs(ps[best].progress-target)?i:best,0);
+  }
+  if(event.key==='ArrowLeft')index--;
+  if(event.key==='ArrowRight')index++;
+  if(event.key==='Home')index=0;
+  if(event.key==='End')index=data.series[id-1].points.length-1;
+  index=Math.max(0,Math.min(data.series[id-1].points.length-1,index));
+  pinned=true;highlight(null);show(points.find(p=>p.series.id===id&&p.index===index));
+ });
+ svg.addEventListener('blur',()=>{pinned=false;hide();});
+}
+root.querySelectorAll('[data-series]').forEach(button=>{
+ const id=Number(button.dataset.series);
+ button.addEventListener('pointerenter',()=>highlight(id));
+ button.addEventListener('pointerleave',()=>highlight(null));
+ button.addEventListener('focus',()=>highlight(id));
+ button.addEventListener('blur',()=>{highlight(null);pinned=false;hide();});
+ button.addEventListener('click',()=>{pinned=true;highlight(id);show(points.filter(p=>p.series.id===id).at(-1));});
+});
+document.addEventListener('pointerdown',event=>{if(!root.contains(event.target)){pinned=false;hide();highlight(null);}});
+window.addEventListener('scroll',()=>{pinned=false;hide();},{passive:true});
+let lastWidth=0;
+new ResizeObserver(()=>{if(host.clientWidth!==lastWidth){lastWidth=host.clientWidth;render();}}).observe(host);
+})();
+</script>
+</section></main></body></html>

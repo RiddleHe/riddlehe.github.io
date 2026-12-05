@@ -35,6 +35,11 @@
 .bov-panel .bp-caption{margin-top:10px;font-size:12px;line-height:1.6;color:#526174;text-align:left}
 .bov-panel .bp-caption strong{font-weight:600;color:#18243f}
 
+.bov-panel .bp-loss-chart{width:100%}
+.bov-panel .bp-loss-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px}
+.bov-panel .bp-loss-legend button{display:flex;align-items:center;gap:7px;text-align:left;font-size:11px;line-height:1.5}
+.bov-panel .bp-loss-swatch{display:inline-block;flex:0 0 18px;height:3px;border-radius:2px}
+
 </style><style>body{margin:0;padding:clamp(12px,3vw,32px);background:#fff}main{max-width:720px;margin:auto}</style></head><body><main><section id="bov-comparison" class="bov-panel" aria-label="Model comparison">
 <div class="bp-table-scroll" role="region" aria-label="Model results, horizontally scrollable" tabindex="0">
 <table aria-label="Model losses in bits per byte and differences from baseline" aria-describedby="tab:model-comparison"><thead><tr><th scope="col" aria-sort="none"><button data-sort="id">ID<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="type">Single-head<br>type<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="count">Single-head<br>layer count<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="input">Input type<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="loss">Loss<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="delta">Δ to<br>baseline<span class="bp-sort" aria-hidden="true">↕</span></button></th></tr></thead><tbody><tr data-id="1"><td title="Baseline: twelve heads per layer">(1)</td>
