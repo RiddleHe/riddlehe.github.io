@@ -1,39 +1,6 @@
 [
   {
     "id": 1,
-    "name": "Baseline",
-    "type": "None",
-    "count": 0,
-    "input": "Current layer input",
-    "loss": 0.724376,
-    "delta": 0.0,
-    "layers": [],
-    "steps": 7809,
-    "tokens": 8188329984,
-    "run_id": "bov_d24_f3p91e19_gpt_base_no_embed_norm_nosmear_s42_20261030T190903Z"
-  },
-  {
-    "id": 2,
-    "name": "Six sliding window layers",
-    "type": "Sliding window",
-    "count": 6,
-    "input": "Token embeddings",
-    "loss": 0.726413,
-    "delta": 0.0020369999999999555,
-    "layers": [
-      2,
-      6,
-      10,
-      14,
-      18,
-      22
-    ],
-    "steps": 8270,
-    "tokens": 8671723520,
-    "run_id": "bov_d24_f3p91e19_single_qk_norm_input_s_only_6_nosmear_s42_20261124T182828Z"
-  },
-  {
-    "id": 3,
     "name": "Six full-attention layers",
     "type": "Full attention",
     "count": 6,
@@ -53,7 +20,20 @@
     "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_6_nosmear_s42_20261129T213445Z"
   },
   {
-    "id": 4,
+    "id": 2,
+    "name": "Baseline",
+    "type": "None",
+    "count": 0,
+    "input": "Current layer input",
+    "loss": 0.724376,
+    "delta": 0.0,
+    "layers": [],
+    "steps": 7809,
+    "tokens": 8188329984,
+    "run_id": "bov_d24_f3p91e19_gpt_base_no_embed_norm_nosmear_s42_20261030T190903Z"
+  },
+  {
+    "id": 3,
     "name": "Five full-attention layers",
     "type": "Full attention",
     "count": 5,
@@ -72,7 +52,7 @@
     "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_5_nosmear_s42_20261128T195122Z"
   },
   {
-    "id": 5,
+    "id": 4,
     "name": "Six full-attention layers \u00b7 current input",
     "type": "Full attention",
     "count": 6,
@@ -90,5 +70,25 @@
     "steps": 8416,
     "tokens": 8824815616,
     "run_id": "bov_d24_f3p91e19_single_qk_current_l_only_6_nosmear_s42_20261202T185134Z"
+  },
+  {
+    "id": 5,
+    "name": "Six sliding window layers",
+    "type": "Sliding window",
+    "count": 6,
+    "input": "Token embeddings",
+    "loss": 0.726413,
+    "delta": 0.0020369999999999555,
+    "layers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "steps": 8270,
+    "tokens": 8671723520,
+    "run_id": "bov_d24_f3p91e19_single_qk_norm_input_s_only_6_nosmear_s42_20261124T182828Z"
   }
 ]
