@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model comparison · Bank of Values</title><style>
+.bov-panel{--bp-bg:#18191c;--bp-raised:#222429;--bp-line:#383b42;--bp-ink:#eceef1;--bp-muted:#a4a9b3;--bp-accent:#83d4b5;box-sizing:border-box;background:var(--bp-bg);color:var(--bp-ink);border:1px solid var(--bp-line);border-radius:14px;margin:0 0 28px;padding:22px;font:13px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark;overflow:hidden}
+.bov-panel *{box-sizing:border-box}
+.bov-panel .bp-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:17px}
+.bov-panel .bp-eyebrow{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--bp-accent);font-weight:650;margin-bottom:5px}
+.bov-panel .bp-title{font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.bov-panel .bp-subtitle,.bov-panel .bp-note{font-size:11px;color:var(--bp-muted);line-height:1.6}
+.bov-panel .bp-subtitle{margin-top:5px}
+.bov-panel .bp-pill{border:1px solid var(--bp-line);border-radius:20px;padding:4px 9px;white-space:nowrap;font-size:10px;color:var(--bp-muted)}
+.bov-panel .bp-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--bp-line);border-bottom:1px solid var(--bp-line);margin-bottom:14px}
+.bov-panel label{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--bp-muted)}
+.bov-panel select,.bov-panel button{font:inherit;color:var(--bp-ink)}
+.bov-panel select{font-size:11px;padding:6px 26px 6px 9px;background:var(--bp-raised);border:1px solid var(--bp-line);border-radius:6px;max-width:100%}
+.bov-panel button{cursor:pointer;background:none;border:0;padding:0}
+.bov-panel button:focus-visible,.bov-panel select:focus-visible,.bov-panel svg:focus-visible,.bov-panel a:focus-visible{outline:2px solid var(--bp-accent);outline-offset:3px}
+.bov-panel .bp-legend{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--bp-muted);margin-bottom:10px}
+.bov-panel .bp-ramp{width:90px;height:7px;background:linear-gradient(90deg,#24282e,#83d4b5);border-radius:2px}
+.bov-panel .bp-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bov-panel .bp-chart{min-width:0}
+.bov-panel .bp-chart-title{font-size:12px;font-weight:600;text-align:center;margin-bottom:8px}
+.bov-panel svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.bov-panel svg text{font-family:ui-sans-serif,system-ui,sans-serif;fill:var(--bp-muted)}
+.bov-panel .bp-cell[data-source]{cursor:crosshair}
+.bov-panel .bp-cell.is-active{stroke:#f7f8f9;stroke-width:1.4}
+.bov-panel .bp-inspector{background:var(--bp-raised);border:1px solid var(--bp-line);border-radius:8px;padding:12px;margin:10px 0}
+.bov-panel .bp-inspector-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:10px}
+.bov-panel .bp-pin{font-size:10px;border:1px solid #4c515a;padding:4px 8px;border-radius:5px}
+.bov-panel .bp-inspector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bov-panel .bp-stat{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.bov-panel .bp-stat small{font-size:10px;color:var(--bp-muted);letter-spacing:0;margin-right:6px}
+.bov-panel .bp-std{font-size:10px;color:var(--bp-muted);font-variant-numeric:tabular-nums}
+.bov-panel .bp-footer{border-top:1px solid var(--bp-line);padding-top:10px;margin-top:13px;display:flex;gap:9px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.bov-panel .bp-footer a{font-size:10px;color:var(--bp-muted);text-decoration:underline;text-underline-offset:3px}
+.bov-panel .bp-table-scroll{overflow-x:auto}
+.bov-panel table{border-collapse:collapse;width:100%;min-width:590px;font-size:11px;text-align:left;color:var(--bp-ink);font-variant-numeric:tabular-nums}
+.bov-panel th{font-size:10px;font-weight:500;color:var(--bp-muted);border-top:1px solid #686d77;border-bottom:1px solid #686d77;padding:10px 8px;vertical-align:bottom;white-space:nowrap}
+.bov-panel th button{font-size:10px;text-align:inherit;color:inherit;width:100%;line-height:1.5}
+.bov-panel th .bp-sort{margin-left:3px;color:#777e89}
+.bov-panel th[aria-sort=ascending] .bp-sort,.bov-panel th[aria-sort=descending] .bp-sort{color:var(--bp-accent)}
+.bov-panel td{padding:12px 8px;border-bottom:1px solid #30333a}
+.bov-panel td:nth-child(3),.bov-panel td:nth-child(5),.bov-panel td:nth-child(6),.bov-panel th:nth-child(3),.bov-panel th:nth-child(5),.bov-panel th:nth-child(6){text-align:right}
+.bov-panel tr:last-child td{border-bottom:1px solid #686d77}
+.bov-panel tbody tr{cursor:pointer}
+.bov-panel tbody tr:hover td{background:#25282e}
+.bov-panel tbody tr.is-selected td{background:#282e33}
+.bov-panel tbody tr.is-selected td:first-child{box-shadow:inset 2px 0 var(--bp-accent)}
+.bov-panel .bp-id{font-size:11px;color:var(--bp-muted);padding:3px}
+.bov-panel .bp-delta{display:inline-block;border-radius:4px;padding:4px 6px;min-width:62px;text-align:right}
+.bov-panel .bp-lower{background:#203e35;color:#a3e7ca}
+.bov-panel .bp-higher{background:#402e2d;color:#edb5a9}
+.bov-panel .bp-neutral{background:#2c2f35;color:#bdc2cb}
+.bov-panel .bp-best{color:#a3e7ca}
+.bov-panel .bp-model-detail{min-height:72px}
+.bov-panel .bp-model-name{font-size:12px;font-weight:550;margin-bottom:4px}
+.bov-panel .bp-footer img{width:100%;height:auto}
+@media(min-width:1000px){.paper-post .bov-panel{width:calc(100% + 160px);margin-left:-80px;padding:24px}}
+@media(max-width:560px){.bov-panel{padding:16px;border-radius:10px}.bov-panel .bp-charts{grid-template-columns:1fr;gap:18px}.bov-panel .bp-chart{max-width:350px;width:100%;margin:auto}.bov-panel .bp-header{flex-wrap:wrap}.bov-panel .bp-controls{gap:9px}.bov-panel .bp-inspector-grid{gap:6px}.bov-panel .bp-stat{font-size:17px}.bov-panel .bp-title{font-size:16px}}
+
+</style><style>body{margin:0;padding:clamp(12px,3vw,32px);background:#111215}main{max-width:1040px;margin:auto}</style></head><body><main><section id="bov-comparison" class="bov-panel" aria-label="Interactive comparison of five models">
+<div class="bp-header"><div><div class="bp-eyebrow">Fixed training compute · 3.91 × 10¹⁹ FLOPs</div>
+<div class="bp-title">Five models, one comparison</div><div class="bp-subtitle">Final validation loss · bits per byte · lower is better</div></div>
+<span class="bp-pill" data-count>5 of 5 models</span></div>
+<div class="bp-controls"><label>Single-head type <select data-model-filter aria-label="Filter models by single-head type">
+<option value="all">All models</option><option value="Full attention">Full attention</option><option value="Sliding window">Sliding window</option><option value="None">None (baseline)</option></select></label>
+<span class="bp-note">Sort by a column · select a row for layer details</span></div>
+<div class="bp-table-scroll" role="region" aria-label="Model results, horizontally scrollable" tabindex="0">
+<table aria-label="Model losses and differences from baseline"><thead><tr><th scope="col" aria-sort="none"><button data-sort="id">ID<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="type">Single-head<br>type<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="count">Single-head<br>layer count<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="input">Input type<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="loss">Loss<span class="bp-sort" aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="delta">Δ to<br>baseline<span class="bp-sort" aria-hidden="true">↕</span></button></th></tr></thead><tbody><tr data-id="1"><td><button class="bp-id" aria-label="Inspect model 1" aria-pressed="false">(1)</button></td>
+<td>None</td><td>0</td><td>Current layer input</td>
+<td>0.7244</td><td><span class="bp-delta bp-neutral">0.0000</span></td></tr><tr data-id="2"><td><button class="bp-id" aria-label="Inspect model 2" aria-pressed="false">(2)</button></td>
+<td>Sliding window</td><td>6</td><td>Token embeddings</td>
+<td>0.7264</td><td><span class="bp-delta bp-higher">+0.0020</span></td></tr><tr data-id="3"><td><button class="bp-id" aria-label="Inspect model 3" aria-pressed="false">(3)</button></td>
+<td>Full attention</td><td>6</td><td>Token embeddings</td>
+<td class="bp-best">0.7240</td><td><span class="bp-delta bp-lower">-0.0004</span></td></tr><tr data-id="4"><td><button class="bp-id" aria-label="Inspect model 4" aria-pressed="false">(4)</button></td>
+<td>Full attention</td><td>5</td><td>Token embeddings</td>
+<td>0.7246</td><td><span class="bp-delta bp-higher">+0.0002</span></td></tr><tr data-id="5"><td><button class="bp-id" aria-label="Inspect model 5" aria-pressed="false">(5)</button></td>
+<td>Full attention</td><td>6</td><td>Current layer input</td>
+<td>0.7251</td><td><span class="bp-delta bp-higher">+0.0007</span></td></tr></tbody></table></div>
+<div class="bp-inspector bp-model-detail" role="status" aria-live="polite"><div class="bp-model-name" data-model-name></div><div class="bp-note" data-model-detail></div></div>
+<div class="bp-note">Final validation loss in bits per byte at the same estimated training FLOP budget. Delta is model loss minus baseline loss, calculated before rounding. Negative is better. All value inputs are normalized. The baseline retains its value matrices.</div>
+<div class="bp-footer"><span class="bp-note">Fewer FLOPs per token allow more training tokens.</span>
+<a href="model-comparison.html" target="_blank" rel="noopener">Open table ↗</a>
+<a href="models.csv" download>Download CSV</a></div>
+<script type="application/json" data-models>[{"id":1,"name":"Baseline","type":"None","count":0,"input":"Current layer input","loss":0.724376,"delta":0.0,"layers":[],"steps":7809,"tokens":8188329984,"run_id":"bov_d24_f3p91e19_gpt_base_no_embed_norm_nosmear_s42_20261030T190903Z"},{"id":2,"name":"Six sliding window layers","type":"Sliding window","count":6,"input":"Token embeddings","loss":0.726413,"delta":0.0020369999999999555,"layers":[2,6,10,14,18,22],"steps":8270,"tokens":8671723520,"run_id":"bov_d24_f3p91e19_single_qk_norm_input_s_only_6_nosmear_s42_20261124T182828Z"},{"id":3,"name":"Six full-attention layers","type":"Full attention","count":6,"input":"Token embeddings","loss":0.723988,"delta":-0.00038800000000005497,"layers":[4,8,12,16,20,24],"steps":8416,"tokens":8824815616,"run_id":"bov_d24_f3p91e19_single_qk_norm_input_l_only_6_nosmear_s42_20261129T213445Z"},{"id":4,"name":"Five full-attention layers","type":"Full attention","count":5,"input":"Token embeddings","loss":0.724561,"delta":0.00018499999999999073,"layers":[4,8,12,16,20],"steps":8308,"tokens":8711569408,"run_id":"bov_d24_f3p91e19_single_qk_norm_input_l_only_5_nosmear_s42_20261128T195122Z"},{"id":5,"name":"Six full-attention layers \u00b7 current input","type":"Full attention","count":6,"input":"Current layer input","loss":0.725075,"delta":0.0006990000000000052,"layers":[4,8,12,16,20,24],"steps":8416,"tokens":8824815616,"run_id":"bov_d24_f3p91e19_single_qk_current_l_only_6_nosmear_s42_20261202T185134Z"}]</script>
+<script>(()=>{
+'use strict';
+const root=document.getElementById('bov-comparison');
+const data=JSON.parse(root.querySelector('[data-models]').textContent);
+const body=root.querySelector('tbody');
+const rows=Array.from(body.rows);
+let selected=1,key='id',direction=1;
+const buttons=root.querySelectorAll('[data-sort]');
+function detail(id){
+ selected=id;
+ const m=data.find(m=>m.id===id);
+ rows.forEach(row=>{
+  const active=Number(row.dataset.id)===id;row.classList.toggle('is-selected',active);
+  row.querySelector('button').setAttribute('aria-pressed',String(active));
+ });
+ root.querySelector('[data-model-name]').textContent='('+m.id+') '+m.name;
+ root.querySelector('[data-model-detail]').textContent=(m.layers.length?'Single-head layers '+m.layers.join(', '):'Twelve attention heads and a value matrix at every layer')+'. '+m.steps.toLocaleString('en-US')+' steps · '+m.tokens.toLocaleString('en-US')+' training tokens.';
+}
+function render(){
+ const filter=root.querySelector('[data-model-filter]').value;
+ const shown=data.filter(m=>filter==='all'||m.type===filter).sort((a,b)=>{
+  const va=a[key],vb=b[key];const c=typeof va==='number'?va-vb:String(va).localeCompare(String(vb));return direction*c||a.id-b.id;
+ });
+ rows.forEach(row=>row.hidden=true);
+ shown.forEach(m=>{const row=rows.find(r=>Number(r.dataset.id)===m.id);row.hidden=false;body.append(row);});
+ buttons.forEach(button=>{
+  const active=button.dataset.sort===key;
+  button.parentElement.setAttribute('aria-sort',active?(direction===1?'ascending':'descending'):'none');
+  button.querySelector('.bp-sort').textContent=active?(direction===1?'↑':'↓'):'↕';
+ });
+ root.querySelector('[data-count]').textContent=shown.length+' of '+data.length+' models';
+ if(!shown.some(m=>m.id===selected))detail(shown[0].id);
+}
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ if(key===button.dataset.sort)direction*=-1;else{key=button.dataset.sort;direction=1;}render();
+}));
+rows.forEach(row=>{
+ row.addEventListener('click',()=>detail(Number(row.dataset.id)));
+ row.querySelector('button').addEventListener('click',event=>{event.stopPropagation();detail(Number(row.dataset.id));});
+});
+root.querySelector('[data-model-filter]').addEventListener('change',render);
+detail(1);render();
+})();
+</script>
+</section></main></body></html>

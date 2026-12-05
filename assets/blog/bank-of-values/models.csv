@@ -1,0 +1,6 @@
+id,single_head_type,single_head_layer_count,input_type,loss_bpb,delta_to_baseline_bpb,loss_display,delta_display
+1,None,0,Current layer input,0.724376,0.000000,0.7244,0.0000
+2,Sliding window,6,Token embeddings,0.726413,0.002037,0.7264,+0.0020
+3,Full attention,6,Token embeddings,0.723988,-0.000388,0.7240,-0.0004
+4,Full attention,5,Token embeddings,0.724561,0.000185,0.7246,+0.0002
+5,Full attention,6,Current layer input,0.725075,0.000699,0.7251,+0.0007
