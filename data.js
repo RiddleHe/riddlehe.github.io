@@ -110,7 +110,7 @@ const POSTS = [
     title: "Bank of Values: Simplifying Attention",
     date: "2026-12-03",
     slug: "blog/bank-of-values.html",
-    blurb: "Working draft: a paper outline with a matching PDF. Content to follow.",
+    blurb: "Working draft: simplifying full-attention layers with one attention head and token embeddings.",
   },
   {
     title: "Reducing expressiveness of formalized attention ops",
