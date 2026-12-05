@@ -237,26 +237,9 @@ render();
 <p><strong>Simplifying full attention reduces loss.</strong> We apply the same replacement to all six full-attention layers, at positions 4, 8, 12, 16, 20, and 24. All sliding window layers retain the baseline architecture. Validation loss falls from 0.7244 to 0.7240. The simpler attention improves the final loss when placed in the full-attention layers.</p>
 <p><strong>Including the final full-attention layer is essential to the improvement.</strong> We compare replacing the first five full-attention layers with replacing all six. The five-layer model leaves layer 24 unchanged and reaches a loss of 0.7246. Replacing layer 24 as well lowers the loss to 0.7240. Only the six-layer model improves on the baseline loss of 0.7244. This is surprising because layer 24 is the attention layer closest to the model's output. Preserving its original attention does not preserve the improvement. The five-layer model trains for 8,308 steps and the six-layer model for 8,416 steps under the same FLOP budget. This comparison therefore measures the effect of the change at fixed compute.</p>
 <p><strong>Using token embeddings as input is essential to the improvement.</strong> We keep the same six full-attention replacements and change only their value source. Instead of normalized token embeddings, we use the normalized current layer input as values. Both models use one query and key head and have no value matrix at the selected layers. Their parameter counts, estimated FLOPs per token, and training token counts are identical. Using the current layer input gives a loss of 0.7251, compared with 0.7240 using token embeddings. It also performs worse than the baseline loss of 0.7244. The improvement therefore depends on the value source in this comparison.</p>
-<h2 data-number="4" id="related-work"><span class="header-section-number">4</span> Related Work</h2>
-<p>[Placeholder: value reuse, residual routing, attention simplification, gating, and attention sinks.]</p>
-<h2 data-number="5" id="conclusion"><span class="header-section-number">5</span> Conclusion</h2>
-<p>[Placeholder: supported conclusions and open questions.]</p>
-<h2 class="unnumbered" id="limitations">Limitations</h2>
-<p>[Placeholder: seeds, model scales, evaluation coverage, and limits of causal interpretation.]</p>
-<h2 class="unnumbered" id="impact-statement">Impact Statement</h2>
-<p>[Placeholder: potential broader impacts.]</p>
-<h2 class="unnumbered" id="ai-disclosure-statement">AI Disclosure Statement</h2>
-<p>[Placeholder: disclose applicable uses of generative AI in research and manuscript preparation.]</p>
-<h2 class="unnumbered" id="acknowledgements">Acknowledgements</h2>
-<p>[Placeholder: contributions and support.]</p>
 <h2 class="unnumbered" id="references">References</h2>
-<p>[Placeholder: full bibliography. Organizational references supplied for this draft:]</p>
 <p>Qiu et al. (2026). <a href="https://arxiv.org/abs/2601.22966">A Unified View of Attention and Residual Sinks: Outlier-Driven Rescaling is Essential for Transformer Training</a>.</p>
 <p>Qiu et al. (2025). <a href="https://arxiv.org/abs/2505.06708">Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free</a>.</p>
-<h2 class="unnumbered" id="appendix-reproducibility">A. Reproducibility Details</h2>
-<p>[Placeholder: configurations, run identities, data, environment, and evaluation details.]</p>
-<h2 class="unnumbered" id="appendix-results">B. Additional Results</h2>
-<p>[Placeholder: extended ablations, figures, tables, and derivations.]</p>
       </div>
       <h2 class="citation-heading">Citation</h2>
       <pre><code>@misc{he2026simplifyingattention,
