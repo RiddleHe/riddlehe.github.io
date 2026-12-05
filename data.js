@@ -109,14 +109,8 @@ const POSTS = [
   {
     title: "Full Attention Layers Can Use a Single Head with Token Embeddings as Value Input",
     date: "2026-12-03",
-    slug: "blog/bank-of-values.html",
+    slug: "blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html",
     blurb: "Working draft: simplifying full-attention layers with one attention head and token embeddings.",
-  },
-  {
-    title: "Reducing expressiveness of formalized attention ops",
-    date: "2026-11-11",
-    slug: "blog/formalizing-value-matrix-value-vector-computation-in-attention.html",
-    blurb: "The reduced expressiveness trades off with lower training FLOPs and/or lower inference memory utilization, for example by -- in the case shown below -- removing the value matrix.",
   },
   {
     title: "The importance of token embeddings to value vectors",
