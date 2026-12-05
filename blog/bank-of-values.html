@@ -13,6 +13,13 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    .paper-post .abstract-box { box-sizing: border-box; width: 100%; margin: 0 0 2.1rem; padding: clamp(20px, 4vw, 30px); border-radius: 8px; background: #18243f; color: #eef2f8; }
+    .paper-post .abstract-box h2 { margin: 0 0 0.9rem; color: #fff; }
+    .paper-post .abstract-box p { color: #eef2f8; }
+    .paper-post .abstract-box p:last-child { margin-bottom: 0; }
+    .paper-post .abstract-box a { color: #bfd4ff; }
+  </style>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
@@ -32,8 +39,10 @@
         <a class="chip" href="../papers/bank-of-values.pdf" download="bank-of-values.pdf">Download PDF</a>
       </div>
       <div id="manuscript">
-        <h2 id="abstract">Abstract</h2>
-        <p>Efficient language models often limit how many tokens attention can read while preserving how many parallel streams attention can use. We ask whether full attention can instead be simplified without restricting its context. An analysis of learned input selection shows that value matrices favor token embeddings throughout the model. This motivates a design that uses normalized token embeddings directly as values and replaces multiple attention heads with a single head. In a language model that combines sliding window and full attention, applying this design to the full-attention layers lowers validation loss under a fixed training compute budget. The improvement depends on using token embeddings and including the final full-attention layer. Applying the same design to sliding window layers increases loss. The design also reduces parameter memory and allows values to be recovered from token embeddings during inference, removing the need for value caches in the modified layers. These findings suggest that full attention can benefit from simpler value representations and fewer heads, even when sliding window attention cannot.</p>
+        <section class="abstract-box" aria-labelledby="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p>Efficient language models often limit how many tokens attention can read while preserving how many parallel streams attention can use. We ask whether full attention can instead be simplified without restricting its context. An analysis of learned input selection shows that value matrices favor token embeddings throughout the model. This motivates a design that uses normalized token embeddings directly as values and replaces multiple attention heads with a single head. In a language model that combines sliding window and full attention, applying this design to the full-attention layers lowers validation loss under a fixed training compute budget. The improvement depends on using token embeddings and including the final full-attention layer. Applying the same design to sliding window layers increases loss. The design also reduces parameter memory and allows values to be recovered from token embeddings during inference, removing the need for value caches in the modified layers. These findings suggest that full attention can benefit from simpler value representations and fewer heads, even when sliding window attention cannot.</p>
+        </section>
 <h2 data-number="1" id="introduction"><span class="header-section-number">1</span> Introduction</h2>
 <p>Recent efficient attention designs often reduce the number of tokens each token attends to. Sparse attention selects a subset of tokens (<a href="https://aclanthology.org/2025.acl-long.1126/">Yuan et al., 2025</a>). Sliding window attention restricts attention to nearby tokens (<a href="https://arxiv.org/abs/2310.06825">Jiang et al., 2023</a>). They retain two established parts of attention. Multiple attention heads process the input in parallel. Learned value transformations determine the representations that these heads combine. We study a simpler form of full attention. It retains access to the entire context with one attention head and no learned value transformation.</p>
 <p>We test this simplification in a model that repeats three sliding window layers followed by one full-attention layer. In each full-attention layer, we replace twelve attention heads with one and use normalized token embeddings directly as values. The resulting model achieves lower validation loss despite these reductions. The same change increases validation loss when applied to six sliding window layers. Leaving the final full-attention layer unchanged removes the improvement over the baseline. Using the current layer input as values also removes the improvement.</p>
