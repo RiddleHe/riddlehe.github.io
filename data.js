@@ -107,7 +107,7 @@ const PAPERS = [
 // Blog posts. Order = display order (newest first).
 const POSTS = [
   {
-    title: "Full Attention Layers Can Use a Single Head with Token Embeddings as Input",
+    title: "Full Attention Layers Can Use a Single Head with Token Embeddings as Value Input",
     date: "2026-12-03",
     slug: "blog/bank-of-values.html",
     blurb: "Working draft: simplifying full-attention layers with one attention head and token embeddings.",
