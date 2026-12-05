@@ -107,7 +107,7 @@ const PAPERS = [
 // Blog posts. Order = display order (newest first).
 const POSTS = [
   {
-    title: "Bank of Values: Simplifying Attention",
+    title: "Token Embeddings and a Single Head May Be Enough for Full Attention",
     date: "2026-12-03",
     slug: "blog/bank-of-values.html",
     blurb: "Working draft: simplifying full-attention layers with one attention head and token embeddings.",
