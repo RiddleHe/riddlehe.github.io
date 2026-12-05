@@ -36,9 +36,12 @@
 .bov-panel .bp-caption strong{font-weight:600;color:#18243f}
 
 .bov-panel .bp-loss-chart{width:100%}
-.bov-panel .bp-loss-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 14px}
-.bov-panel .bp-loss-legend button{display:flex;align-items:center;gap:7px;text-align:left;font-size:11px;line-height:1.5}
+.bov-panel .bp-loss-legend{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.bov-panel .bp-loss-legend button{display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;font-size:11px;line-height:1.5}
 .bov-panel .bp-loss-swatch{display:inline-block;flex:0 0 18px;height:3px;border-radius:2px}
+
+.bov-panel .bp-loss-name{flex:1;min-width:0}
+.bov-panel .bp-loss-final{flex:none;font-variant-numeric:tabular-nums;font-weight:600}
 
 </style><style>body{margin:0;padding:clamp(12px,3vw,32px);background:#fff}main{max-width:720px;margin:auto}</style></head><body><main><section id="bov-comparison" class="bov-panel" aria-label="Model comparison">
 <div class="bp-table-scroll" role="region" aria-label="Model results, horizontally scrollable" tabindex="0">
