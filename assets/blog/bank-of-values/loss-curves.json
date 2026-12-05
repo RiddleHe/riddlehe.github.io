@@ -10,7 +10,7 @@
   "series": [
     {
       "id": 1,
-      "name": "Six full-attention layers",
+      "name": "Six full-attention layers \u00b7 embedding input",
       "color": "#21805d",
       "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_6_nosmear_s42_20261129T213445Z",
       "final_step": 8416,
@@ -368,7 +368,7 @@
     },
     {
       "id": 3,
-      "name": "Five full-attention layers",
+      "name": "Five full-attention layers \u00b7 embedding input",
       "color": "#386bcc",
       "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_5_nosmear_s42_20261128T195122Z",
       "final_step": 8308,
@@ -736,7 +736,7 @@
     },
     {
       "id": 5,
-      "name": "Six sliding window layers",
+      "name": "Six sliding window layers \u00b7 embedding input",
       "color": "#c46b16",
       "run_id": "bov_d24_f3p91e19_single_qk_norm_input_s_only_6_nosmear_s42_20261124T182828Z",
       "final_step": 8270,

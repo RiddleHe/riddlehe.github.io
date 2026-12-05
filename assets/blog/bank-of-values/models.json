@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "name": "Six full-attention layers",
+    "name": "Six full-attention layers \u00b7 embedding input",
     "type": "Full attention",
     "count": 6,
     "input": "Token embeddings",
@@ -34,7 +34,7 @@
   },
   {
     "id": 3,
-    "name": "Five full-attention layers",
+    "name": "Five full-attention layers \u00b7 embedding input",
     "type": "Full attention",
     "count": 5,
     "input": "Token embeddings",
@@ -73,7 +73,7 @@
   },
   {
     "id": 5,
-    "name": "Six sliding window layers",
+    "name": "Six sliding window layers \u00b7 embedding input",
     "type": "Sliding window",
     "count": 6,
     "input": "Token embeddings",
