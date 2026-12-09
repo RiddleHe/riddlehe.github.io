@@ -24,7 +24,7 @@ const REPOS = [
   {
     name: "llm-interp",
     owner: "RiddleHe",
-    stars: 92,
+    stars: 91,
     url: "https://github.com/RiddleHe/llm-interp",
     bullets: [
       "Reproducible interpretability scripts for model-circuit research",
@@ -34,7 +34,7 @@ const REPOS = [
   {
     name: "gpt-oss-alignment",
     owner: "RiddleHe",
-    stars: 126,
+    stars: 125,
     url: "https://github.com/RiddleHe/gpt-oss-alignment",
     bullets: [
       "Jailbreak via chat-template removal, exposing the fragility of post-trained alignment",
@@ -48,7 +48,7 @@ const PAPERS = [
     title: "Do Value Vectors in Deep Layers Need Context from the Residual Stream?",
     venue: "EMNLP 2026",
     status: "",
-    cited: 1,
+    cited: 2,
     thumb: "assets/papers/valuebank.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2606.02780",
     bullets: [
@@ -60,7 +60,7 @@ const PAPERS = [
     title: "YC-Bench: Benchmarking AI Agents for Long-Term Planning and Consistent Execution",
     venue: "COLM 2026",
     status: "",
-    cited: 10,
+    cited: 12,
     thumb: "assets/papers/yc-bench.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2604.01212",
     bullets: [
@@ -84,7 +84,7 @@ const PAPERS = [
     title: "Evaluating Deductive Reasoning via Detective Games",
     venue: "EMNLP 2025",
     status: "",
-    cited: 10,
+    cited: 11,
     thumb: "assets/papers/turnabout.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2505.15712",
     bullets: [
@@ -95,7 +95,7 @@ const PAPERS = [
     title: "Commonsense-T2I: Can Text-to-Image Models Understand Commonsense?",
     venue: "COLM 2024",
     status: "",
-    cited: 57,
+    cited: 59,
     thumb: "assets/papers/commonsense.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2406.07546",
     bullets: [
@@ -158,8 +158,8 @@ const PROFILE = {
   email: "muyuhe0327@gmail.com",
   x: "https://x.com/HeMuyu0327",
   github: "https://github.com/RiddleHe",
-  githubStars: 391,
+  githubStars: 389,
   scholar: "https://scholar.google.com/citations?hl=en&authuser=1&user=__oJ4oQAAAAJ",
-  citations: 98,
+  citations: 105,
   resume: "resume.pdf",
 };
