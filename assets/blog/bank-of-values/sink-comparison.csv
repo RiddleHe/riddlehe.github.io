@@ -1,0 +1,3 @@
+model_configuration,loss_before_bpb,loss_after_bpb,delta_bpb
+Single-head attention with token embeddings,0.7239879142320976,0.7230078885946077,-0.0009800256374898897
+Baseline,0.7243763383174804,0.7245327675017464,0.00015642918426606034

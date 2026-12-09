@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learnable sink comparison</title><style>.bov-panel{box-sizing:border-box;width:100%;max-width:100%;margin:0 0 24px;padding:0;background:#fff;color:#18243f;font:12px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;position:relative}
+.bov-panel *{box-sizing:border-box}
+.bov-panel button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.bov-panel button:focus-visible,.bov-panel svg:focus-visible,.bov-panel [tabindex]:focus-visible{outline:2px solid #2b569e;outline-offset:2px}
+.bov-panel .bp-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+.bov-panel .bp-chart{min-width:0}
+.bov-panel .bp-chart-title{font-size:12px;font-weight:600;text-align:center;margin:6px 0}
+.bov-panel svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.bov-panel svg text{font-family:ui-sans-serif,system-ui,sans-serif;fill:#526174}
+.bov-panel .bp-cell[data-source]{cursor:crosshair}
+.bov-panel .bp-cell.is-active{stroke:#18243f;stroke-width:1.4}
+.bov-panel .bp-legend{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;color:#526174;padding:4px 0 12px}
+.bov-panel .bp-ramp{width:110px;height:7px;background:linear-gradient(90deg,#f0f4f4,#245f66)}
+.bov-panel .bp-tooltip{position:fixed;z-index:30;pointer-events:none;background:#fff;color:#18243f;box-shadow:0 3px 14px #18243f20;border:1px solid #cdd5dd;border-radius:4px;padding:8px 10px;font-size:11px;line-height:1.6;white-space:pre-line;max-width:calc(100vw - 16px);font-variant-numeric:tabular-nums}
+.bov-panel .bp-table-scroll{overflow-x:auto}
+.bov-panel table{border-collapse:collapse;width:100%;min-width:580px;text-align:left;color:#18243f;font-variant-numeric:tabular-nums}
+.bov-panel th{font-size:11px;font-weight:600;border-top:2px solid #263347;border-bottom:1px solid #8692a2;padding:10px 8px;vertical-align:bottom}
+.bov-panel th button{text-align:inherit;width:100%;line-height:1.5}
+.bov-panel .bp-sort{margin-left:3px;color:#8b96a6;font-size:10px}
+.bov-panel th[aria-sort=ascending] .bp-sort,.bov-panel th[aria-sort=descending] .bp-sort{color:#2b569e}
+.bov-panel td{padding:12px 8px;border-bottom:1px solid #e1e5ea;font-size:12px}
+.bov-panel td:nth-child(3),.bov-panel td:nth-child(5),.bov-panel td:nth-child(6),.bov-panel th:nth-child(3),.bov-panel th:nth-child(5),.bov-panel th:nth-child(6){text-align:right}
+.bov-panel td:nth-child(5),.bov-panel td:nth-child(6){white-space:nowrap}
+.bov-panel tr:last-child td{border-bottom:2px solid #263347}
+.bov-panel tbody tr:hover{background:#f5f7fa}
+.bov-panel .bp-delta{display:inline-block;padding:3px 6px;min-width:63px}
+.bov-panel .bp-lower{background:#d9eddf;color:#235439}
+.bov-panel .bp-higher{background:#f8e5d5;color:#713f25}
+.bov-panel .bp-neutral{color:#657288}
+.bov-panel .bp-best{color:#235439;font-weight:600}
+.bov-panel .bp-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){.bov-panel .bp-charts{grid-template-columns:1fr;gap:14px}.bov-panel .bp-chart-title{font-size:13px}}
+
+.bov-panel .bp-caption{margin-top:10px;font-size:12px;line-height:1.6;color:#526174;text-align:left}
+.bov-panel .bp-caption strong{font-weight:600;color:#18243f}
+
+.bov-panel .bp-loss-chart{width:100%}
+.bov-panel .bp-loss-legend{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.bov-panel .bp-loss-legend button{display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;font-size:11px;line-height:1.5}
+.bov-panel .bp-loss-swatch{display:inline-block;flex:0 0 18px;height:3px;border-radius:2px}
+
+.bov-panel .bp-loss-name{flex:1;min-width:0}
+.bov-panel .bp-loss-final{flex:none;font-variant-numeric:tabular-nums;font-weight:600}
+body{background:#fff;margin:0;padding:20px}main{max-width:720px;margin:auto}</style><main><section id="bov-sink-comparison" class="bov-panel" aria-label="Learnable sink comparison">
+<style>#bov-sink-comparison table{min-width:520px}#bov-sink-comparison :is(th,td):first-child{text-align:left}#bov-sink-comparison :is(th,td):not(:first-child){text-align:right;white-space:nowrap}</style>
+<div class="bp-table-scroll" role="region" aria-label="Learnable sink results, horizontally scrollable" tabindex="0">
+<table aria-describedby="tab:sink-comparison"><thead><tr><th scope="col">Model configuration</th><th scope="col">Val. loss<br>before</th><th scope="col">Val. loss<br>after</th><th scope="col">Δ</th></tr></thead><tbody><tr><td>Single-head attention with token embeddings</td><td>0.7240</td><td>0.7230</td><td><span class="bp-delta bp-lower">-0.0010</span></td></tr><tr><td>Baseline</td><td>0.7244</td><td>0.7245</td><td><span class="bp-delta bp-higher">+0.0002</span></td></tr></tbody></table></div>
+<div class="bp-caption" id="tab:sink-comparison"><strong>Table 2.</strong> Final validation loss in bits per byte before and after adding a learnable sink at the six full-attention layers. Each pair uses the same training steps and estimated FLOP budget. Δ is after minus before, calculated before rounding; lower is better.</div></section></main></html>

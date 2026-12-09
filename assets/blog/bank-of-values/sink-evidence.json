@@ -1,0 +1,179 @@
+{
+  "sequences": 26394,
+  "tokens": 54053190,
+  "definitions": {
+    "first": "P(key=0 | query); zero when masked",
+    "median": "per-query/head median over visible real keys, average two middle probabilities for even count",
+    "aggregation": "query mean then head mean within each sequence; equal mean over sequences",
+    "query_zero": "included",
+    "sequence_first": "absolute context position zero, not necessarily BOS",
+    "precision": "BF16 model; ordinary FP32 QK with FA3 LSE; single-head native BF16 QK; FP64 accumulation"
+  },
+  "rows": [
+    {
+      "layer": 1,
+      "heads": 12,
+      "first": 0.002426353950735841,
+      "median": 0.001785781567606335
+    },
+    {
+      "layer": 2,
+      "heads": 12,
+      "first": 0.0016628918806401959,
+      "median": 0.0019804105873219738
+    },
+    {
+      "layer": 3,
+      "heads": 12,
+      "first": 0.001871333547542511,
+      "median": 0.0018476100813864147
+    },
+    {
+      "layer": 4,
+      "heads": 1,
+      "first": 0.003931999484190984,
+      "median": 0.0017840646205700128
+    },
+    {
+      "layer": 5,
+      "heads": 12,
+      "first": 0.0018825967440052958,
+      "median": 0.0018069604029336329
+    },
+    {
+      "layer": 6,
+      "heads": 12,
+      "first": 0.0018602045299666511,
+      "median": 0.001793743755211987
+    },
+    {
+      "layer": 7,
+      "heads": 12,
+      "first": 0.0020032505122329273,
+      "median": 0.0018478076689288224
+    },
+    {
+      "layer": 8,
+      "heads": 1,
+      "first": 0.004243549669270825,
+      "median": 0.0028491646079104225
+    },
+    {
+      "layer": 9,
+      "heads": 12,
+      "first": 0.0021418342392992384,
+      "median": 0.001746930384969073
+    },
+    {
+      "layer": 10,
+      "heads": 12,
+      "first": 0.0021759665292248355,
+      "median": 0.0017672242981353762
+    },
+    {
+      "layer": 11,
+      "heads": 12,
+      "first": 0.0021626881819772565,
+      "median": 0.0018009323440346752
+    },
+    {
+      "layer": 12,
+      "heads": 1,
+      "first": 0.0013556310058621347,
+      "median": 0.0015615583750172638
+    },
+    {
+      "layer": 13,
+      "heads": 12,
+      "first": 0.0022381428994151446,
+      "median": 0.001728070872262312
+    },
+    {
+      "layer": 14,
+      "heads": 12,
+      "first": 0.001991361425540078,
+      "median": 0.0017613329339612929
+    },
+    {
+      "layer": 15,
+      "heads": 12,
+      "first": 0.0017252665888159045,
+      "median": 0.0016679541008397232
+    },
+    {
+      "layer": 16,
+      "heads": 1,
+      "first": 0.0028153616276798375,
+      "median": 0.0010746327792168252
+    },
+    {
+      "layer": 17,
+      "heads": 12,
+      "first": 0.0018110847923857036,
+      "median": 0.0017346000665887972
+    },
+    {
+      "layer": 18,
+      "heads": 12,
+      "first": 0.001537045501236995,
+      "median": 0.0016123909324815505
+    },
+    {
+      "layer": 19,
+      "heads": 12,
+      "first": 0.0015728876909969424,
+      "median": 0.0017134609149019717
+    },
+    {
+      "layer": 20,
+      "heads": 1,
+      "first": 0.0018284227711836672,
+      "median": 0.0018217363225023252
+    },
+    {
+      "layer": 21,
+      "heads": 12,
+      "first": 0.0018977188927764392,
+      "median": 0.0017867903010456347
+    },
+    {
+      "layer": 22,
+      "heads": 12,
+      "first": 0.0018932747999976715,
+      "median": 0.0017910377498353944
+    },
+    {
+      "layer": 23,
+      "heads": 12,
+      "first": 0.0019322702934880362,
+      "median": 0.0017430297257535253
+    },
+    {
+      "layer": 24,
+      "heads": 1,
+      "first": 0.001248389257378014,
+      "median": 0.0014581364542594001
+    }
+  ],
+  "comparisons": [
+    {
+      "model": "Single-head attention with token embeddings",
+      "before": 0.7239879142320976,
+      "after": 0.7230078885946077,
+      "delta": -0.0009800256374898897,
+      "before_run": "bov_d24_f3p91e19_single_qk_norm_input_l_only_6_nosmear_s42_20261129T213445Z",
+      "after_run": "bov_d24_f3p91e19_single_qk_norm_input_l_only_6_attention_sink_nosmear_s42_20261206T233000Z",
+      "steps": 8416
+    },
+    {
+      "model": "Baseline",
+      "before": 0.7243763383174804,
+      "after": 0.7245327675017464,
+      "delta": 0.00015642918426606034,
+      "before_run": "bov_d24_f3p91e19_gpt_base_no_embed_norm_nosmear_s42_20261030T190903Z",
+      "after_run": "bov_d24_f3p91e19_baseline_l_only_6_attention_sink_nosmear_s42_20261207T192933Z",
+      "steps": 7809
+    }
+  ],
+  "metric": "Validation loss (bits per byte)"
+}
