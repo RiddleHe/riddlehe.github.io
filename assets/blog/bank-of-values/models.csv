@@ -1,6 +1,7 @@
-id,single_head_type,single_head_layer_count,input_type,loss_bpb,delta_to_baseline_bpb,loss_display,delta_display
-1,Full attention,6,Token embeddings,0.723988,-0.000388,0.7240,-0.0004
-2,None,0,Current layer input,0.724376,0.000000,0.7244,0.0000
-3,Full attention,5,Token embeddings,0.724561,0.000185,0.7246,+0.0002
-4,Full attention,6,Current layer input,0.725075,0.000699,0.7251,+0.0007
-5,Sliding window,6,Token embeddings,0.726413,0.002037,0.7264,+0.0020
+id,single_head_type,single_head_layer_count,input_type,learnable_sink,loss_bpb,delta_to_baseline_bpb,loss_display,delta_display
+1,Full attention,6,Token embeddings,Yes,0.7230078885946077,-0.001368,0.7230,-0.0014
+2,Full attention,6,Token embeddings,No,0.7239879142320976,-0.000388,0.7240,-0.0004
+3,None,0,Current layer input,No,0.7243763383174804,0.000000,0.7244,0.0000
+4,Full attention,5,Token embeddings,No,0.7245612356339035,0.000185,0.7246,+0.0002
+5,Full attention,6,Current layer input,No,0.7250752920898282,0.000699,0.7251,+0.0007
+6,Sliding window,6,Token embeddings,No,0.7264127703478591,0.002036,0.7264,+0.0020

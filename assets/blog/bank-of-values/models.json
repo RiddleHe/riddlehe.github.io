@@ -1,12 +1,34 @@
 [
   {
     "id": 1,
+    "name": "Six full-attention layers \u00b7 embedding input + learnable sink",
+    "type": "Full attention",
+    "count": 6,
+    "input": "Token embeddings",
+    "sink": "Yes",
+    "loss": 0.7230078885946077,
+    "delta": -0.0013684497228726444,
+    "layers": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "steps": 8416,
+    "tokens": 8824815616,
+    "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_6_attention_sink_nosmear_s42_20261206T233000Z"
+  },
+  {
+    "id": 2,
     "name": "Six full-attention layers \u00b7 embedding input",
     "type": "Full attention",
     "count": 6,
     "input": "Token embeddings",
-    "loss": 0.723988,
-    "delta": -0.00038800000000005497,
+    "sink": "No",
+    "loss": 0.7239879142320976,
+    "delta": -0.00038842408538275475,
     "layers": [
       4,
       8,
@@ -20,12 +42,13 @@
     "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_6_nosmear_s42_20261129T213445Z"
   },
   {
-    "id": 2,
+    "id": 3,
     "name": "Baseline",
     "type": "None",
     "count": 0,
     "input": "Current layer input",
-    "loss": 0.724376,
+    "sink": "No",
+    "loss": 0.7243763383174804,
     "delta": 0.0,
     "layers": [],
     "steps": 7809,
@@ -33,13 +56,14 @@
     "run_id": "bov_d24_f3p91e19_gpt_base_no_embed_norm_nosmear_s42_20261030T190903Z"
   },
   {
-    "id": 3,
+    "id": 4,
     "name": "Five full-attention layers \u00b7 embedding input",
     "type": "Full attention",
     "count": 5,
     "input": "Token embeddings",
-    "loss": 0.724561,
-    "delta": 0.00018499999999999073,
+    "sink": "No",
+    "loss": 0.7245612356339035,
+    "delta": 0.00018489731642312712,
     "layers": [
       4,
       8,
@@ -52,13 +76,14 @@
     "run_id": "bov_d24_f3p91e19_single_qk_norm_input_l_only_5_nosmear_s42_20261128T195122Z"
   },
   {
-    "id": 4,
+    "id": 5,
     "name": "Six full-attention layers \u00b7 current input",
     "type": "Full attention",
     "count": 6,
     "input": "Current layer input",
-    "loss": 0.725075,
-    "delta": 0.0006990000000000052,
+    "sink": "No",
+    "loss": 0.7250752920898282,
+    "delta": 0.0006989537723478545,
     "layers": [
       4,
       8,
@@ -72,13 +97,14 @@
     "run_id": "bov_d24_f3p91e19_single_qk_current_l_only_6_nosmear_s42_20261202T185134Z"
   },
   {
-    "id": 5,
+    "id": 6,
     "name": "Six sliding window layers \u00b7 embedding input",
     "type": "Sliding window",
     "count": 6,
     "input": "Token embeddings",
-    "loss": 0.726413,
-    "delta": 0.0020369999999999555,
+    "sink": "No",
+    "loss": 0.7264127703478591,
+    "delta": 0.002036432030378732,
     "layers": [
       2,
       6,
