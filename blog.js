@@ -1,4 +1,4 @@
-// Render active and archived blog posts from POSTS (data.js).
+// Render listed blog posts from POSTS (data.js).
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -12,7 +12,7 @@ const fmtDate = (iso) => {
 function postRow(p) {
   return `
     <a class="post-row" href="${esc(p.slug)}">
-      <span class="post-date">${fmtDate(p.date)}</span>
+      <time class="post-date" datetime="${esc(p.date)}">${fmtDate(p.date)}</time>
       <span class="post-info">
         <span class="post-title">${esc(p.title)}</span>
         <span class="post-blurb">${esc(p.blurb)}</span>
@@ -21,4 +21,3 @@ function postRow(p) {
 }
 
 document.getElementById("post-list").innerHTML = POSTS.filter((p) => !p.archived).map(postRow).join("");
-document.getElementById("archived-post-list").innerHTML = POSTS.filter((p) => p.archived).map(postRow).join("");
