@@ -50,7 +50,7 @@ function profileLinks(profile) {
   return [
     `<a href="${esc(profile.resume)}" target="_blank" rel="noopener">Résumé</a>`,
     `<a href="mailto:${esc(profile.email)}">Email</a>`,
-    `<a href="${esc(profile.x)}" target="_blank" rel="noopener">X</a>`,
+    `<a class="x-profile" href="${esc(profile.x)}" target="_blank" rel="noopener" aria-label="Muyu He on X" title="Muyu He on X"><svg aria-hidden="true" viewBox="0 0 1200 1227"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.163 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6904H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" /></svg></a>`,
     `<a href="${esc(profile.github)}" target="_blank" rel="noopener">GitHub ${metric(profile.githubStars, "stars")}</a>`,
     `<a href="${esc(profile.scholar)}" target="_blank" rel="noopener">Scholar ${metric(profile.citations, "citations")}</a>`,
   ].join("");

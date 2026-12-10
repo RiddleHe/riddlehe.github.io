@@ -52,6 +52,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 .profile-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
 .profile-links a { display: inline-flex; align-items: center; gap: .4em; padding: .25rem 0; }
+.profile-links .x-profile { justify-content: center; min-width: 24px; min-height: 24px; }
+.x-profile svg { display: block; width: 1.05em; height: 1.05em; fill: currentColor; }
 .profile-links span, .meta, .metric, .post-date, .post .post-meta, figcaption { color: var(--muted); }
 .section { margin-top: clamp(2.6rem, 5.5vw, 4.7rem); }
 .section-title {
@@ -146,11 +148,41 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .post h3 { font-size: 1.45rem; }
 .post ol { padding-left: 1.4rem; }
 .post li { margin-bottom: .4em; }
-.paper-downloads { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0 0 2rem; }
-.paper-downloads a { border: 1px solid var(--ink); padding: .42rem .9rem; text-decoration: none; }
-.paper-downloads a:hover { color: white; background: var(--ink); }
-.post.paper-post .abstract-box { background: var(--wash); border-radius: 0; color: inherit; }
+.paper-downloads { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0 0 2rem; }
+.paper-downloads a { padding: .25rem 0; }
+.paper-downloads a:hover { text-decoration-thickness: 2px; }
+
+/* The manuscript generator embeds figure CSS. Keep its presentation aligned
+   with the site even when a new manuscript is published. */
+.post.paper-post .abstract-box {
+  padding: 0 0 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
 .post.paper-post .abstract-box :is(h2, p, a) { color: inherit; }
+.paper-post .bov-panel { color: var(--ink); font-family: var(--sans); }
+.paper-post .bov-panel svg text { font-family: var(--sans); fill: var(--muted); }
+.paper-post .bov-panel :is(.bp-legend, .bp-sort, .bp-neutral) { color: var(--muted); }
+.paper-post .bov-panel .bp-caption {
+  padding-top: .65rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font: .81rem/1.5 var(--sans);
+}
+.paper-post .bov-panel :is(table, .bp-caption strong, th[aria-sort] .bp-sort) { color: var(--ink); }
+.paper-post .bov-panel th { border-top: 1px solid var(--ink); border-bottom-color: var(--rule); }
+.paper-post .bov-panel td { border-bottom-color: var(--rule); }
+.paper-post .bov-panel tr:last-child td { border-bottom: 1px solid var(--ink); }
+.paper-post .bov-panel tbody tr:hover { background: var(--wash); }
+.paper-post .bov-panel .bp-tooltip {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+.paper-post .bov-panel :focus-visible { outline-color: var(--ink); }
 .post code { font: .84em/1.5 ui-monospace, monospace; background: var(--wash); padding: .1em .22em; }
 .post pre { padding: 1rem; overflow: auto; background: var(--wash); }
 .post pre code { padding: 0; }
