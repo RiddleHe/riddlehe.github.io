@@ -51,7 +51,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   letter-spacing: -.055em;
 }
 .profile-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
-.profile-links a { padding: .25rem 0; }
+.profile-links a { display: inline-flex; align-items: center; gap: .4em; padding: .25rem 0; }
 .profile-links span, .meta, .metric, .post-date, .post .post-meta, figcaption { color: var(--muted); }
 .section { margin-top: clamp(2.6rem, 5.5vw, 4.7rem); }
 .section-title {
@@ -76,6 +76,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   column-gap: .6rem;
 }
 .meta, .metric { font-variant-numeric: tabular-nums; }
+.metric { display: inline-flex; align-items: center; gap: .28em; white-space: nowrap; }
+.metric svg {
+  width: 1.12em;
+  height: 1.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .repo .meta { grid-column: 1 / -1; }
 .repo h3, .paper h3 {
   margin: .2rem 0 .65rem;
