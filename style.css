@@ -142,6 +142,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .back-link { display: inline-block; }
 .post-h1 { margin: 1.15rem 0 .85rem; font-size: clamp(2.6rem, 5.6vw, 4.45rem); line-height: 1.02; letter-spacing: -.045em; }
 .post .post-meta { margin: 0 0 2.1rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--ink); }
+.post p > strong {
+  font-weight: 600;
+  letter-spacing: .02em;
+  word-spacing: .04em;
+}
 .post p, .post pre, .post ol { margin: 0 0 1.15rem; }
 .post h2, .post h3 { margin: 2em 0 .55em; line-height: 1.17; letter-spacing: -.025em; }
 .post h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); }
