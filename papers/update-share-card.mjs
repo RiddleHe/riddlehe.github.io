@@ -21,6 +21,11 @@ const fields = {
   "og:image:width": "1600",
   "og:image:height": "800",
   "twitter:card": "summary_large_image",
+  "twitter:site": "@HeMuyu0327",
+  "twitter:title": post.title,
+  "twitter:description": post.blurb,
+  "twitter:image": image,
+  "twitter:image:alt": alt,
 };
 
 const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -28,10 +33,12 @@ const tags = Object.entries(fields).map(([key, value]) => {
   const attr = key.startsWith("og:") ? "property" : "name";
   return `  <meta ${attr}="${key}" content="${escape(value)}" />`;
 }).join("\n");
-const page = new URL(slug, root);
-const html = readFileSync(page, "utf8");
-const anchor = /^  <meta name="description" [^>]*>$/m;
-if (!anchor.test(html)) throw new Error("Missing generated description tag");
-const clean = html.replace(/^  <meta (?:name|property)="([^"]+)" [^>]*>\n/gm,
-  (tag, key) => key !== "description" && Object.hasOwn(fields, key) ? "" : tag);
-writeFileSync(page, clean.replace(anchor, () => tags));
+for (const path of [slug, "blog/bank-of-values.html"]) {
+  const page = new URL(path, root);
+  const html = readFileSync(page, "utf8");
+  const anchor = /^  <meta name="description" [^>]*>$/m;
+  if (!anchor.test(html)) throw new Error(`Missing description tag in ${path}`);
+  const clean = html.replace(/^  <meta (?:name|property)="([^"]+)" [^>]*>\n/gm,
+    (tag, key) => key !== "description" && Object.hasOwn(fields, key) ? "" : tag);
+  writeFileSync(page, clean.replace(anchor, () => tags));
+}
