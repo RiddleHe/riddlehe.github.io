@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Remaining Mysteries of Attention Sinks — Muyu He</title>
+  <link rel="icon" type="image/png" href="../assets/avatar.png" />
+  <link rel="apple-touch-icon" href="../assets/avatar.png" />
+  <meta name="description" content="How does Qwen3-8B identify the first token? Experiments trace the attention sink to two activation dimensions and ask what triggers them." />
+  <link rel="stylesheet" href="../style.css?v=20261209-design" />
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav">
+      <a href="../index.html">Home</a>
+      <a href="../blog.html" class="active" aria-current="location">Blog</a>
+    </nav>
+
+    <article class="post">
+      <a class="back-link" href="../blog.html">&larr; Blog</a>
+      <h1 class="post-h1">The Remaining Mysteries of Attention Sinks</h1>
+      <p class="post-meta"><time datetime="2026-04-06">April 6, 2026</time> &middot; Muyu He, Yuchen Liu, and Xiangming Gu</p>
+
+      <p>TL;DR: The “remaining problem” in attention sink is how LLMs know which token is physically the first token in a sequence to be made into the attention sink. We re-established past findings that it is NOT because of either RoPE or semantic embeddings. While we find that it is causally correlated with the fact that only the first token attends to itself, we do not find any significant change in the first token activation as a result of this. In particular, we do not observe any “outlier dimension” that is surfaced that will causally lead to the creation of either attention sinks or their preceding massive activation phenomenon.</p>
+
+      <p><em>Note: all preliminary studies are done on Qwen3-8B.</em></p>
+
+      <p>Attention sinks have been one of the most interesting accidental phenomena in all of LLM arch research. Numerous studies have revealed <a href="https://arxiv.org/abs/2410.10781">what architecture constraint forces them to develop sink </a>(answer: softmax in attention), <a href="https://arxiv.org/abs/2504.02732">why it is beneficial for LLMs to bypass these constraints</a> (answer: to prevent over-mixing between tokens in attention), and even <a href="https://arxiv.org/abs/2502.06415">what mechanism in model layers create the attention sink</a> (ie. using massive activations in the residual stream).</p>
+
+      <h2>The big question: <u>How</u> do LLMs attend to the first token?</h2>
+
+      <p>However, so far all of the studies have eluded one question. In order for the model to put massive dim-specific activations on the first token, they<strong> have to first identify which token is the first token</strong>, ie. the token that physically exists in memory before all other tokens.</p>
+
+      <p>This ability is more mysterious and impressive than it sounds, because <strong>the model can identify the physically first token without the help of RoPE</strong>. Even if we change RoPE of each token, so that physically the first token does not have the first encoded position, we see that attention sinks still occur at physically the first token.</p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/rope-first.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/rope-first.png" alt="Changing the RoPE of the first token to a non-first encoding has no influence." width="2653" height="3056" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Changing the RoPE of the first token to a non-first encoding has no influence.</figcaption>
+      </figure>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/rope-nonfirst.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/rope-nonfirst.png" alt="Changing the RoPE of a non-first token to a first encoding has no infuence." width="2653" height="3056" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Changing the RoPE of a non-first token to a first encoding has no infuence.</figcaption>
+      </figure>
+
+      <h2>Hypothesis 1: The model identifies the first token by semantic embedding</h2>
+
+      <p>A very convenient hypothesis is that the model is able to know which token is physically the first by statistics. It simply identifies the token that is most likely to occur in the first position by their semantic content, and attend to it. In actual examples, these special tokens by statistics actually occur at the first position, causing the attention sink to occur at the first token.</p>
+
+      <p>To test this hypothesis, for 32 naturally sequences of 512 tokens, we iterate through the whole vocabulary of Qwen3 tokenizer and put each token on the first token, and compute the average attention score of that token across all layers for all samples. We find that all tokens have similar attention scores tightly clustered around a mean value of 0.56. This shows that <strong>attention sink does NOT occur primarily because of special semantic embedding in some tokens</strong>.</p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/vocabulary-scores.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/vocabulary-scores.png" alt="Almost all tokens show similar mean attention score from other tokens when placed on the first token position." width="1259" height="626" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Almost all tokens show similar mean attention score from other tokens when placed on the first token position.</figcaption>
+      </figure>
+
+      <p>We then rank all tokens’ average attention score descending. We find that there are a few special tokens that have scores significantly above the mean, and some with scores significantly below the mean. This shows that <strong>attention sinks are partially tied to semantic content of tokens, and can be strengthened or weakened by it in special cases</strong>.</p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/vocabulary-ranking.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/vocabulary-ranking.png" alt="Ranking tokens by their mean attention score. A few tokens have outlier attention scores, significantly above or below the mean." width="1112" height="753" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Ranking tokens by their mean attention score. A few tokens have outlier attention scores, significantly above or below the mean.</figcaption>
+      </figure>
+
+      <h2>Hypothesis 2: The model identifies the first token by special activation pattern in self-attention tokens (validated).</h2>
+
+      <p>The second hypothesis is based on the observation that the first token is the only token that does not have any real attention computation. Since it is only able to attend to itself, the attention layer is essentially reduced to a MLP for the first token. The hypothesis is that only attending to itself causes the first token’s activation to have a special pattern, which the model can identify as the signature of the first token.</p>
+
+      <p>To test this hypothesis, for non-first tokens (token 1/4/8, 0-indexed), we mask out the attention to all previous tokens in the first two layers, and compute the average attention scores of the subsequent tokens to them vs to the first token. We find that subsequent tokens allocate comparable attention to these tokens and to the first token, effectively making them attention sinks as well. This validates the idea that <strong>self-attention exposes special activation patterns that the model can use to register attention sinks</strong>.</p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layer-0-a.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layer-0-a.png" alt="Mean attention to key 0 by layer for query 1, comparing the baseline with forced self-attention in layer 0." width="2406" height="1338" loading="lazy" decoding="async" />
+        </a>
+      </figure>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layer-0-b.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layer-0-b.png" alt="Mean attention to key 0 by layer for query 4, comparing the baseline with forced self-attention in layer 0." width="2370" height="1312" loading="lazy" decoding="async" />
+        </a>
+      </figure>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layer-0-c.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layer-0-c.png" alt="Mean attention to key 0 by layer for query 8, comparing the baseline with forced self-attention in layer 0." width="2120" height="1178" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Masking only attention in the first attention layer drops attention to first token.</figcaption>
+      </figure>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layers-0-1-a.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layers-0-1-a.png" alt="Mean attention to key 0 by layer for query 1, comparing the baseline with forced self-attention in layers 0 and 1." width="2296" height="1276" loading="lazy" decoding="async" />
+        </a>
+      </figure>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layers-0-1-b.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layers-0-1-b.png" alt="Mean attention to key 0 by layer for query 4, comparing the baseline with forced self-attention in layers 0 and 1." width="2104" height="1180" loading="lazy" decoding="async" />
+        </a>
+      </figure>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layers-0-1-c.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mask-layers-0-1-c.png" alt="Mean attention to key 0 by layer for query 8, comparing the baseline with forced self-attention in layers 0 and 1." width="2098" height="1168" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Masking attention in the first two attention layers drops attention to first token even more.</figcaption>
+      </figure>
+
+      <h2>Mechanism: how do special activation patterns create attention sinks?</h2>
+
+      <p>As we have established that special activation patterns as early as the first two attention layers (and thus the first two blocks) establish the identity of the first token, we want to understand (a) what this special pattern consists of, and (b) how does it propagate to later layers that eventually surface the attention sink.</p>
+
+      <p>The second question (how special patterns create the sink) is relatively straightforward. We find that the activation of the first token will trigger an usually large spike in only two dimensions (out of 4096) in the output of mlp.6. Since the output will merge with the rest of the residual stream, they are so large that they will dominate the entire residual stream of the first token. In any subsequent layer, after RMSNorm, this guarantees that the intermediate activation will essentially point to only those two directions.</p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mlp-output.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mlp-output.png" alt="At the output of mlp.6, two outlier dimensions are created in the activation of the first token." width="6600" height="2940" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>At the output of mlp.6, two outlier dimensions are created in the activation of the first token.</figcaption>
+      </figure>
+
+      <p>As a result of this special direction, we posit that it will be very easy for the model to register it as a “sink direction” in the QK space. To test this hypothesis, we set each of the two special dimensions in the output of mlp.6 to the mean value of other tokens’ activation. We find that when both dimensions are ablated at the same time, attention sink at the first token disappears completely. This proves that <strong>the first token produces a few special dimensions for the subsequent layer to use to favor their attention computation.</strong></p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mlp-output-ablation.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mlp-output-ablation.png" alt="Only when ablating on both outlier dimensions do we see attention sink disappears on the first token." width="5180" height="1309" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Only when ablating on both outlier dimensions do we see attention sink disappears on the first token.</figcaption>
+      </figure>
+
+      <h2>The unsolved mystery: how does self-attention create the special pattern?</h2>
+
+      <p>The first question is much harder to answer. We want to know: how come that attending to itself causes the activation to be different, and what is the special difference in the activation?</p>
+
+      <p>The problem is that this special pattern does not lie in the activation having outlier dimensions that are exceptionally large, before mlp.6. We found that mlp.6 will create the two special dimensions at the output, but there is nothing special in the input to the naked eye.</p>
+
+      <p>To get to the point, we find the top 4 “outlier dimensions” in the input of mlp.6 in the first token’s activation. We define an outlier dimension as one that is much larger than the mean of that dimension across tokens above a threshold. We find that there are some genuine outlier dimensions in the first token. We ablate these four dimensions, and their combination, to the mean of other tokens. However, we find that mlp.6 can still produce the two special dimensions, despite all the outlier dimensions being ablated. This shows that <strong>the special activation pattern of the first token does not lie in outlier dimensions before the critical MLP transformation that directly produces attention sink</strong>.</p>
+
+      <figure class="research-figure">
+        <a href="../assets/blog/the-remaining-mysteries-of-attention-sinks/mlp-input-ablation.png" target="_blank" rel="noopener">
+          <img src="../assets/blog/the-remaining-mysteries-of-attention-sinks/mlp-input-ablation.png" alt="Even when individually or jointly ablating the four largest outlier dimensions in the first token’s input to mlp.6, attention sink still occurs at the first token." width="3818" height="2373" loading="lazy" decoding="async" />
+        </a>
+        <figcaption>Even when individually or jointly ablating the four largest outlier dimensions in the first token’s input to mlp.6, attention sink still occurs at the first token.</figcaption>
+      </figure>
+
+      <p>Therefore, we are still actively searching for the cause of the attention sink back to the source. Or rather, we are searching for a research perspective that is not “dimension-driven”. So far, in existing literature, analyzing attention sinks has been relatively easy because after a critical MLP layer (like mlp.6 for Qwen3-8B), there are obvious gigantic outliers to drive the creation of the attention sink. But before the critical layer, the signal is much weaker, and much more subtle. We are patiently waiting for the mystery to unfold.</p>
+
+      <p><a href="https://smoothcriminal.notion.site/3376435b2cf98039a116fb65b8002a3b">Original Notion article</a></p>
+
+      <h2 class="citation-heading">Citation</h2>
+      <pre><code>@misc{HeMuyu2026bAttentionSink,
+  title = {The Remaining Mysteries of Attention Sinks},
+  url = {https://riddlehe.github.io/blog/the-remaining-mysteries-of-attention-sinks.html},
+  author = {He, Muyu and Liu, Yuchen and Gu, Xiangming},
+  year = {2026},
+  month = {April},
+}</code></pre>
+
+      <a class="back-link post-footer-link" href="../blog.html">&larr; Back to all posts</a>
+    </article>
+
+    <footer class="footer">Muyu He &copy; 2026</footer>
+  </main>
+</body>
+</html>

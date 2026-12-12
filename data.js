@@ -151,6 +151,12 @@ const POSTS = [
     slug: "blog/kl-gradient-estimators.html",
     blurb: "Why the k1 and k3 KL estimators behave so differently under differentiation, and how to correctly estimate the gradient of a sequence-level KL penalty in RL training.",
   },
+  {
+    title: "The Remaining Mysteries of Attention Sinks",
+    date: "2026-04-06",
+    slug: "blog/the-remaining-mysteries-of-attention-sinks.html",
+    blurb: "How does Qwen3-8B identify the first token? Experiments trace the attention sink to two activation dimensions and ask what triggers them.",
+  },
 ];
 
 // Profile-level header chips
