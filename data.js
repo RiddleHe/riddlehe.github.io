@@ -107,6 +107,12 @@ const PAPERS = [
 // Blog posts. Order = display order (newest first).
 const POSTS = [
   {
+    title: "Fitting scaling laws at every checkpoint in small-scale architecture experiments",
+    date: "2026-12-25",
+    slug: "blog/universal-scaling-law.html",
+    blurb: "Can a few small training runs predict the full loss curve of a larger model? Six slides on the empirical results of Bu et al.",
+  },
+  {
     title: "Full Attention Layers Can Use a Single Head",
     date: "2026-12-03",
     slug: "blog/full-attention-layers-can-use-a-single-head-with-token-embeddings-as-value-input.html",

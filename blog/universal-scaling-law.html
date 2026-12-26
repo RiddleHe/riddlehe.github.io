@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitting scaling laws at every checkpoint in small-scale architecture experiments — Muyu He</title>
+  <meta name="description" content="Can a few small training runs predict the full loss curve of a larger model? Six slides on the empirical results of Bu et al.">
+  <link rel="canonical" href="https://riddlehe.github.io/blog/universal-scaling-law.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://riddlehe.github.io/blog/universal-scaling-law.html">
+  <meta property="og:title" content="Fitting scaling laws at every checkpoint in small-scale architecture experiments">
+  <meta property="og:description" content="Can a few small training runs predict the full loss curve of a larger model? Six slides on the empirical results of Bu et al.">
+  <meta property="og:image" content="https://riddlehe.github.io/assets/blog/universal-scaling-law/preview.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Four model sizes follow nearly the same normalized loss curve in Figure 1 of Bu et al.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@HeMuyu0327">
+  <meta name="twitter:title" content="Fitting scaling laws at every checkpoint in small-scale architecture experiments">
+  <meta name="twitter:description" content="Can a few small training runs predict the full loss curve of a larger model? Six slides on the empirical results of Bu et al.">
+  <meta name="twitter:image" content="https://riddlehe.github.io/assets/blog/universal-scaling-law/preview.png">
+  <meta name="twitter:image:alt" content="Four model sizes follow nearly the same normalized loss curve in Figure 1 of Bu et al.">
+  <link rel="icon" href="../assets/avatar.png">
+  <link rel="apple-touch-icon" href="../assets/avatar.png">
+  <link rel="stylesheet" href="../style.css?v=20261209-design">
+  <link rel="stylesheet" href="../assets/blog/universal-scaling-law/viewer.css">
+  <script defer src="../assets/blog/universal-scaling-law/viewer.js"></script>
+</head>
+<body>
+  <main class="page">
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../blog.html" class="active" aria-current="location">Blog</a>
+      <time datetime="2026-12-25">December 25, 2026</time>
+    </nav>
+    <article>
+      <h1 class="sr-only">Fitting scaling laws at every checkpoint in small-scale architecture experiments</h1>
+      <section id="viewer" aria-label="Presentation" aria-roledescription="carousel">
+        <div id="slides">
+          <img src="../assets/blog/universal-scaling-law/slide-1.png" width="2560" height="1440" alt="Fitting scaling laws at every checkpoint in small-scale architecture experiments.">
+          <img src="../assets/blog/universal-scaling-law/slide-2.png" width="2560" height="1440" alt="Background.">
+          <img src="../assets/blog/universal-scaling-law/slide-3.png" width="2560" height="1440" alt="Scaling law. Final validation loss falls as training compute increases across eight model sizes.">
+          <img src="../assets/blog/universal-scaling-law/slide-4.png" width="2560" height="1440" alt="Motivation for a universal scaling law. The dashed forecast from five smaller models closely follows measured 7B validation loss in red.">
+          <img src="../assets/blog/universal-scaling-law/slide-5.png" width="2560" height="1440" alt="Observation behind the universal scaling law. Normalized loss curves nearly overlap for four model sizes from 0.43B to 2.64B parameters at 20 tokens per parameter.">
+          <img src="../assets/blog/universal-scaling-law/slide-6.png" width="2560" height="1440" alt="Universal scaling law.">
+        </div>
+        <div class="controls">
+          <a href="../assets/blog/universal-scaling-law/universal-scaling-law.pdf" download>Download PDF</a>
+          <div id="pager" hidden>
+            <button id="prev" type="button" aria-label="Previous slide" aria-controls="slides" disabled>←</button>
+            <span id="count" aria-live="polite" aria-atomic="true"></span>
+            <button id="next" type="button" aria-label="Next slide" aria-controls="slides">→</button>
+          </div>
+          <button type="button" id="expand" aria-pressed="false" hidden>Full screen</button>
+        </div>
+      </section>
+      <div class="post">
+        <p>Can a few small training runs predict the full loss curve of a larger model? These slides explore the empirical results in <a href="https://arxiv.org/abs/2611.35517v2">Universal scaling law</a> by Bu et al. (2026).</p>
+        <details id="transcript">
+          <summary>Slide text</summary>
+          <section><h2>Fitting scaling laws at every checkpoint in small-scale architecture experiments</h2>
+          <p>Muyu He</p><p><a href="https://arxiv.org/abs/2611.35517v2">Bu et al. (2026), Universal scaling law, arXiv:2611.35517v2</a></p>
+          </section>
+          <section><h2>Background</h2>
+          <ul><li>A lower loss in a small model tells us little about whether the same architecture will outperform the baseline at scale.</li><li>Large labs can compare designs in small runs, then train the most promising one at full scale.</li><li>An endpoint scaling law uses one loss value per run. It predicts final loss but leaves the path to that endpoint unknown.</li></ul>
+          </section>
+          <section><h2>Scaling law</h2>
+          <p>Each point represents one training run at the same number of tokens per parameter.</p>
+          <p>Final validation loss falls as training compute increases across eight model sizes.</p>
+          <p class="math">L(T) ≈ L<sub>∗</sub> + α(6BNT)<sup>β</sup></p>
+          <h3>Training inputs</h3><dl>
+          <dt>B</dt><dd>Tokens per batch</dd>
+          <dt>N</dt><dd>Number of model parameters</dd>
+          <dt>T</dt><dd>Total training steps</dd>
+          </dl>
+          <h3>Fitted parameters</h3><dl>
+          <dt>L<sub>∗</sub></dt><dd>Loss floor as compute increases</dd>
+          <dt>α</dt><dd>Scale factor for loss above the floor</dd>
+          <dt>β</dt><dd>Exponent that sets how fast loss falls</dd>
+          </dl>
+          <p class="credit">Bu et al. (2026), Universal scaling law, Eq. (1.2) and Fig. 3, final checkpoint.</p>
+          </section>
+          <section><h2>Motivation for a universal scaling law</h2>
+          <p>The dashed forecast from five smaller models closely follows measured 7B validation loss in red.</p>
+          <ul><li>Predict validation loss at intermediate checkpoints for a larger model.</li><li>At the final checkpoint, match the prediction of the endpoint scaling law.</li><li>Use a few small runs to forecast the full loss curve of a larger model.</li></ul>
+          <p class="credit">Bu et al. (2026), Universal scaling law, Fig. 4. The forecast uses five smaller runs and fitted offsets for time and loss.</p>
+          </section>
+          <section><h2>Observation behind the universal scaling law</h2>
+          <p>The authors keep the optimizer fixed and adjust the peak learning rate and weight decay as run length changes.</p>
+          <p>Normalized loss curves nearly overlap for four model sizes from 0.43B to 2.64B parameters at 20 tokens per parameter.</p>
+          <ul><li>The curves nearly coincide when runs use the same number of tokens per parameter and the same pattern of learning rate decay.</li><li>At each fraction x of training, we average the relative losses across runs to estimate the shared curve Φ(x).</li></ul>
+          <h3>Relative loss for one run at step xT</h3>
+          <p class="math">[L(xT) − L<sub>∗</sub>] / [L(T) − L<sub>∗</sub>]</p>
+          <p>At the final step, every ratio equals 1, so Φ(1) = 1.</p>
+          <p class="credit">Bu et al. (2026), Universal scaling law, Fig. 1, middle row. The plot uses fitted offsets for time and loss.</p>
+          </section>
+          <section><h2>Universal scaling law</h2>
+          <p class="math">L(xT) ≈ L<sub>∗</sub> + α(6BNT)<sup>β</sup> Φ(x)</p>
+          <h3>Training inputs and progress</h3><dl>
+          <dt>B</dt><dd>Tokens per batch</dd>
+          <dt>N</dt><dd>Number of model parameters</dd>
+          <dt>T</dt><dd>Total training steps</dd>
+          <dt>x</dt><dd>Fraction of training steps completed</dd>
+          </dl>
+          <h3>Three fitted parameters and one shared curve</h3><dl>
+          <dt>L<sub>∗</sub></dt><dd>Loss floor as compute increases</dd>
+          <dt>α</dt><dd>Scale factor for loss above the floor</dd>
+          <dt>β</dt><dd>Exponent that sets how fast loss falls</dd>
+          <dt>Φ(x)</dt><dd>Mean relative loss at training fraction x</dd>
+          </dl>
+          <ul><li>Fit L<sub>∗</sub>, α and β to the final losses of three runs at distinct scales per architecture. Average their relative loss curves to estimate Φ(x), then predict loss at every checkpoint of a fourth, larger run.</li></ul>
+          <p class="credit">Bu et al. (2026), §3.2 and Fig. 4. The full method adds time and loss offsets. The authors fitted five scalars and one curve using five smaller runs.</p>
+          </section>
+        </details>
+        <p class="credit">Figures from <a href="https://arxiv.org/pdf/2611.35517v2">Bu et al., Figs. 1, 3 and 4</a>. Moon illustrations from <a href="https://www.tetragrammaton.com/">Tetragrammaton</a>.</p>
+        <details>
+          <summary>Cite these slides</summary>
+          <pre><code>@misc{he2026scalinglaws,
+  author = {He, Muyu},
+  title  = {Fitting scaling laws at every checkpoint in small-scale architecture experiments},
+  year   = {2026},
+  url    = {https://riddlehe.github.io/blog/universal-scaling-law.html}
+}</code></pre>
+        </details>
+        <a class="back-link post-footer-link" href="../blog.html">← Back to all posts</a>
+      </div>
+    </article>
+    <footer class="footer">Muyu He &copy; 2026</footer>
+  </main>
+</body>
+</html>
