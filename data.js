@@ -109,6 +109,7 @@ const POSTS = [
   {
     title: "Fitting scaling laws at every checkpoint in small-scale architecture experiments",
     date: "2026-12-25",
+    type: "Slide",
     slug: "blog/universal-scaling-law.html",
     blurb: "Can a few small training runs predict the full loss curve of a larger model? Six slides on the empirical results of Bu et al.",
   },

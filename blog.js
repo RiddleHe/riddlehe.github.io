@@ -12,7 +12,10 @@ const fmtDate = (iso) => {
 function postRow(p) {
   return `
     <a class="post-row" href="${esc(p.slug)}">
-      <time class="post-date" datetime="${esc(p.date)}">${fmtDate(p.date)}</time>
+      <span class="post-meta">
+        <time class="post-date" datetime="${esc(p.date)}">${fmtDate(p.date)}</time>
+        <span class="post-type">${esc(p.type ?? "Blog")}</span>
+      </span>
       <span class="post-info">
         <span class="post-title">${esc(p.title)}</span>
         <span class="post-blurb">${esc(p.blurb)}</span>

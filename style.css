@@ -23,8 +23,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   margin: auto;
   padding: clamp(1.5rem, 4vw, 3rem) 0 2rem;
 }
-.topnav, .profile-links, .meta, .metric, .footer, .post-date,
-.post .post-meta, .back-link, .paper-downloads, figcaption {
+.topnav, .profile-links, .meta, .metric, .footer, .post-meta, .back-link, .paper-downloads, figcaption {
   font-family: var(--sans);
   font-size: .81rem;
   line-height: 1.5;
@@ -54,7 +53,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .profile-links a { display: inline-flex; align-items: center; gap: .4em; padding: .25rem 0; }
 .profile-links .x-profile { justify-content: center; min-width: 24px; min-height: 24px; }
 .x-profile svg { display: block; width: 1.05em; height: 1.05em; fill: currentColor; }
-.profile-links span, .meta, .metric, .post-date, .post .post-meta, figcaption { color: var(--muted); }
+.profile-links span, .meta, .metric, .post-meta, figcaption { color: var(--muted); }
 .section { margin-top: clamp(2.6rem, 5.5vw, 4.7rem); }
 .section-title {
   border-top: 1px solid var(--ink);
@@ -134,7 +133,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   padding: clamp(1.4rem, 3vw, 2.3rem) 0;
   border-bottom: 1px solid var(--rule);
 }
-.post-date { padding-top: .35em; }
+.post-row .post-meta { padding-top: .35em; }
+.post-type { display: block; margin-top: .15rem; color: var(--ink); font-weight: 500; }
 .post-title { display: block; font-size: clamp(1.65rem, 3.4vw, 2.6rem); line-height: 1.1; letter-spacing: -.035em; }
 .post-blurb { display: block; max-width: 65ch; margin-top: .65rem; }
 
@@ -207,5 +207,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .masthead { flex-direction: column; align-items: flex-start; }
   .readme { flex-direction: column-reverse; }
   .post-row { grid-template-columns: 1fr; }
-  .post-date { padding: 0; }
+  .post-row .post-meta { padding: 0; }
 }
