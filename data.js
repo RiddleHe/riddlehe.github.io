@@ -14,7 +14,7 @@ const REPOS = [
   {
     name: "spider",
     owner: "collinear-ai",
-    stars: 112,
+    stars: 113,
     url: "https://github.com/collinear-ai/spider",
     bullets: [
       "Cross-tokenizer alignment for on-policy distillation across any teacher–student pair",
@@ -171,7 +171,7 @@ const PROFILE = {
   email: "muyuhe0327@gmail.com",
   x: "https://x.com/HeMuyu0327",
   github: "https://github.com/RiddleHe",
-  githubStars: 389,
+  githubStars: 390,
   scholar: "https://scholar.google.com/citations?hl=en&authuser=1&user=__oJ4oQAAAAJ",
   citations: 105,
   resume: "resume.pdf",
