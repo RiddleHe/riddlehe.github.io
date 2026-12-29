@@ -60,7 +60,7 @@ const PAPERS = [
     title: "YC-Bench: Benchmarking AI Agents for Long-Term Planning and Consistent Execution",
     venue: "COLM 2026",
     status: "",
-    cited: 12,
+    cited: 14,
     thumb: "assets/papers/yc-bench.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2604.01212",
     bullets: [
@@ -72,7 +72,7 @@ const PAPERS = [
     title: "High-fidelity Simulations of Human Traits for Testing Agents",
     venue: "ACL 2026",
     status: "Oral",
-    cited: 12,
+    cited: 13,
     thumb: "assets/papers/impatient.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2510.04491",
     bullets: [
@@ -84,7 +84,7 @@ const PAPERS = [
     title: "Evaluating Deductive Reasoning via Detective Games",
     venue: "EMNLP 2025",
     status: "",
-    cited: 11,
+    cited: 12,
     thumb: "assets/papers/turnabout.png?v=20260821-fig1",
     url: "https://arxiv.org/abs/2505.15712",
     bullets: [
@@ -173,6 +173,6 @@ const PROFILE = {
   github: "https://github.com/RiddleHe",
   githubStars: 390,
   scholar: "https://scholar.google.com/citations?hl=en&authuser=1&user=__oJ4oQAAAAJ",
-  citations: 105,
+  citations: 109,
   resume: "resume.pdf",
 };
